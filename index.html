@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VSMS – Wireframe & Tech Comparison</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #f0f4ff;
+  --white: #ffffff;
+  --surface: #f8faff;
+  --border: #dce6f5;
+  --border2: #c3d4ee;
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --blue-pale: #eff6ff;
+  --blue-mid: #bfdbfe;
+  --navy: #1e3a8a;
+  --cyan: #0891b2;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --warn: #d97706;
+  --warn-bg: #fffbeb;
+  --warn-border: #fcd34d;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fca5a5;
+  --purple: #7c3aed;
+  --purple-bg: #f5f3ff;
+  --text: #1e293b;
+  --text2: #475569;
+  --text3: #94a3b8;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+  --shadow: 0 1px 3px rgba(37,99,235,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(37,99,235,0.1), 0 2px 4px rgba(0,0,0,0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 13px; min-height: 100vh; }
+
+/* ── HEADER ── */
+.header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex; align-items: center; gap: 16px;
+  height: 56px;
+  box-shadow: var(--shadow);
+  position: sticky; top: 0; z-index: 200;
+}
+.logo { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--blue); }
+.logo span { color: var(--cyan); }
+.header-badge {
+  font-size: 10px; padding: 3px 10px; border-radius: 20px; font-weight: 600;
+  background: var(--blue-pale); border: 1px solid var(--blue-mid); color: var(--blue);
+}
+.header-right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.notif-btn {
+  width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+  background: var(--warn-bg); border: 1px solid var(--warn-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; position: relative;
+}
+.notif-badge {
+  position: absolute; top: -4px; right: -4px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--danger); color: #fff; font-size: 8px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff;
+}
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff;
+}
+
+/* ── NAV TABS ── */
+.nav-tabs {
+  display: flex; gap: 2px; padding: 0 24px;
+  background: var(--white); border-bottom: 2px solid var(--border);
+  overflow-x: auto; position: sticky; top: 56px; z-index: 100;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.06);
+}
+.nav-tab {
+  padding: 12px 16px; cursor: pointer; font-size: 12px; font-weight: 500;
+  white-space: nowrap; color: var(--text3); border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all .15s; display: flex; align-items: center; gap: 6px;
+}
+.nav-tab:hover { color: var(--text2); background: var(--surface); }
+.nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+.role-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── MAIN ── */
+.main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+.screen-section { display: none; }
+.screen-section.active { display: block; }
+
+/* ── PAGE TITLE ── */
+.page-title { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.page-sub { font-size: 12px; color: var(--text2); margin-bottom: 20px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+  box-shadow: var(--shadow);
+}
+.card + .card { margin-top: 16px; }
+.card-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text3);
+  margin-bottom: 14px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ── ROLE INTRO ── */
+.role-intro {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow);
+}
+.role-icon-big {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+}
+.role-name { font-size: 16px; font-weight: 700; color: var(--navy); }
+.role-desc { font-size: 12px; color: var(--text2); margin-top: 3px; }
+.role-badges { margin-left: auto; display: flex; gap: 6px; }
+.tech-badge {
+  font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  font-family: var(--mono);
+}
+.net-badge { background: #eef2ff; border: 1px solid #c7d2fe; color: #4338ca; }
+.spfx-badge { background: #ecfeff; border: 1px solid #a5f3fc; color: #0e7490; }
+
+/* ── GRIDS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+/* ── STAT CARDS ── */
+.stat-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow);
+}
+.stat-val { font-family: var(--mono); font-size: 28px; font-weight: 700; line-height: 1; }
+.stat-lbl { font-size: 11px; color: var(--text3); margin-top: 5px; font-weight: 500; }
+.stat-bar { height: 4px; border-radius: 2px; background: var(--border); margin-top: 10px; }
+.stat-fill { height: 100%; border-radius: 2px; }
+
+/* ── FORMS ── */
+.form-group { margin-bottom: 12px; }
+.wf-label { font-size: 11px; font-weight: 600; color: var(--text2); margin-bottom: 5px; display: block; text-transform: uppercase; letter-spacing: 0.04em; }
+.wf-input {
+  width: 100%; padding: 8px 12px;
+  background: var(--white); border: 1px solid var(--border2);
+  border-radius: 7px; color: var(--text); font-family: var(--sans); font-size: 13px;
+  transition: border-color .15s;
+}
+.wf-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.wf-input.filled { background: var(--blue-pale); border-color: var(--blue-mid); }
+.wf-input.auto { background: #f0fdf4; border-color: #bbf7d0; color: var(--success); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px;
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  cursor: pointer; border: 1px solid transparent;
+  transition: all .15s; white-space: nowrap;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+.btn-success:hover { background: #047857; }
+.btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+.btn-warn:hover { background: #b45309; }
+.btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.btn-ghost { background: var(--white); color: var(--text2); border-color: var(--border2); }
+.btn-ghost:hover { background: var(--surface); border-color: var(--blue-mid); color: var(--blue); }
+.btn-blue-outline { background: var(--blue-pale); color: var(--blue); border-color: var(--blue-mid); }
+.btn-sm { padding: 5px 11px; font-size: 11px; border-radius: 6px; }
+.btn-xs { padding: 3px 8px; font-size: 10px; border-radius: 5px; }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+/* ── STATUS PILLS ── */
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; font-weight: 600; padding: 3px 9px;
+  border-radius: 20px; letter-spacing: 0.02em;
+}
+.pill-pending { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+.pill-active  { background: var(--blue-pale); color: var(--blue); border: 1px solid var(--blue-mid); }
+.pill-done    { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+.pill-delay   { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+.pill-body    { background: var(--purple-bg); color: var(--purple); border: 1px solid #ddd6fe; }
+.pill-wash    { background: #ecfeff; color: var(--cyan); border: 1px solid #a5f3fc; }
+
+/* ── ALERT BOXES ── */
+.alert {
+  border-radius: 8px; padding: 10px 14px; font-size: 12px; margin-bottom: 8px;
+  display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+}
+.alert-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: #92400e; }
+.alert-info { background: var(--blue-pale); border: 1px solid var(--blue-mid); color: #1e40af; }
+.alert-success { background: var(--success-bg); border: 1px solid var(--success-border); color: #065f46; }
+.alert-danger { background: var(--danger-bg); border: 1px solid var(--danger-border); color: #991b1b; }
+.alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── TABLE ── */
+.wf-table { width: 100%; border-collapse: collapse; }
+.wf-table th {
+  text-align: left; font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text3);
+  padding: 8px 12px; border-bottom: 2px solid var(--border);
+  background: var(--surface);
+}
+.wf-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 12px; vertical-align: middle; }
+.wf-table tr:last-child td { border-bottom: none; }
+.wf-table tr:hover td { background: var(--blue-pale); }
+.mono { font-family: var(--mono); font-size: 11px; }
+
+/* ── QUEUE CARDS ── */
+.queue-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 16px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: var(--shadow); transition: all .15s;
+}
+.queue-card:hover { border-color: var(--blue-mid); box-shadow: var(--shadow-md); }
+.queue-plate {
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+  color: var(--blue); background: var(--blue-pale);
+  border: 1px solid var(--blue-mid); padding: 5px 12px;
+  border-radius: 6px; min-width: 110px; text-align: center;
+}
+.queue-plate.urgent { color: var(--danger); background: var(--danger-bg); border-color: var(--danger-border); }
+.queue-info { flex: 1; }
+.queue-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.queue-sub { font-size: 11px; color: var(--text2); margin-top: 3px; }
+.queue-actions { display: flex; gap: 6px; }
+
+/* ── SIDEBAR ── */
+.layout-sidebar { display: flex; gap: 0; }
+.sidebar {
+  width: 180px; flex-shrink: 0; background: var(--white);
+  border-right: 1px solid var(--border); padding: 12px 8px;
+  border-radius: 12px 0 0 12px; min-height: 400px;
+}
+.sidebar-section { margin-bottom: 16px; }
+.sidebar-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text3); padding: 0 8px 6px;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 7px;
+  font-size: 12px; font-weight: 500; color: var(--text2);
+  cursor: pointer; transition: all .12s; margin-bottom: 2px;
+}
+.sidebar-item:hover { background: var(--blue-pale); color: var(--blue); }
+.sidebar-item.active { background: var(--blue-pale); color: var(--blue); font-weight: 600; }
+.sidebar-item .ico { font-size: 14px; width: 18px; text-align: center; }
+.sidebar-count {
+  margin-left: auto; font-family: var(--mono); font-size: 10px;
+  background: var(--border); padding: 1px 6px; border-radius: 3px;
+}
+.sidebar-count.red { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+.content-area { flex: 1; padding: 16px 20px; background: var(--white); border-radius: 0 12px 12px 0; border: 1px solid var(--border); border-left: none; }
+
+/* ── TIMELINE ── */
+.timeline { padding-left: 16px; }
+.tl-item { position: relative; padding: 0 0 16px 24px; border-left: 2px solid var(--border); }
+.tl-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+.tl-dot {
+  position: absolute; left: -7px; top: 3px;
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--white);
+}
+.tl-dot.done { background: var(--success); box-shadow: 0 0 0 2px #a7f3d0; }
+.tl-dot.active { background: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+.tl-dot.pending { background: var(--border2); }
+.tl-title { font-size: 12px; font-weight: 600; color: var(--text); }
+.tl-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+/* ── TOP BAR ── */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--blue); color: #fff;
+  padding: 10px 16px; border-radius: 10px; margin-bottom: 16px;
+}
+.topbar-title { font-size: 14px; font-weight: 700; }
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+
+/* ── STEPPER ── */
+.stepper { display: flex; align-items: center; margin-bottom: 20px; overflow-x: auto; }
+.step-wrap { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.step-circle {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; border: 2px solid var(--border2); color: var(--text3);
+  background: var(--white);
+}
+.step-circle.done { background: var(--success); border-color: var(--success); color: #fff; }
+.step-circle.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.step-label { font-size: 9px; color: var(--text3); margin-top: 4px; white-space: nowrap; }
+.step-line { height: 2px; width: 36px; background: var(--border); flex-shrink: 0; align-self: flex-start; margin-top: 15px; }
+.step-line.done { background: var(--success); }
+
+/* ── PHOTO GRID ── */
+.photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.photo-slot {
+  aspect-ratio: 4/3; border-radius: 8px;
+  border: 2px dashed var(--border2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 20px; color: var(--text3); cursor: pointer; background: var(--surface);
+  transition: all .15s;
+}
+.photo-slot:hover { border-color: var(--blue-mid); background: var(--blue-pale); }
+.photo-slot span { font-size: 10px; margin-top: 4px; }
+.photo-slot.filled { border-style: solid; border-color: var(--success); background: var(--success-bg); }
+
+/* ── BILL ── */
+.bill-row { display: flex; align-items: center; font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.bill-row:last-child { border-bottom: none; }
+.bill-name { flex: 1; color: var(--text); }
+.bill-qty { width: 36px; text-align: center; color: var(--text3); font-family: var(--mono); font-size: 11px; }
+.bill-price { width: 80px; text-align: right; font-family: var(--mono); font-weight: 600; color: var(--blue); }
+.bill-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0 0; border-top: 2px solid var(--border);
+  font-weight: 700; margin-top: 4px;
+}
+
+/* ── FLOW STEPS ── */
+.flow-steps { display: flex; align-items: center; gap: 0; overflow-x: auto; padding: 16px 0; margin-bottom: 20px; }
+.flow-step {
+  flex-shrink: 0; background: var(--white);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 16px; text-align: center; font-size: 11px; font-weight: 600;
+  box-shadow: var(--shadow); min-width: 100px;
+}
+.flow-arrow { flex-shrink: 0; color: var(--text3); padding: 0 8px; font-size: 18px; }
+.flow-step.done { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+.flow-step.active { border-color: var(--blue); background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(37,99,235,0.3); }
+.flow-step.pending { color: var(--text3); }
+.flow-step-label { font-size: 9px; font-weight: 400; margin-top: 4px; opacity: 0.8; }
+
+/* ── WA PANEL ── */
+.wa-panel {
+  background: #f0fdf4; border: 1px solid #bbf7d0;
+  border-radius: 10px; padding: 12px;
+}
+.wa-header { font-size: 11px; color: #15803d; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.wa-bubble {
+  background: #fff; border: 1px solid #bbf7d0; border-radius: 0 10px 10px 10px;
+  padding: 10px 14px; font-size: 12px; max-width: 90%; line-height: 1.6;
+  color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.wa-time { font-size: 10px; color: var(--text3); margin: 6px 0; }
+.wa-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+/* ── CHARTS ── */
+.bar-chart { display: flex; align-items: flex-end; gap: 6px; margin-top: 8px; }
+.bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.bar { width: 100%; border-radius: 4px 4px 0 0; min-height: 4px; transition: opacity .15s; }
+.bar:hover { opacity: 0.75; }
+.bar-lbl { font-size: 9px; color: var(--text3); margin-top: 4px; }
+
+.donut-wrap {
+  width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0;
+  background: conic-gradient(
+    var(--success) 0% 39%,
+    var(--blue) 39% 60%,
+    var(--purple) 60% 74%,
+    var(--cyan) 74% 87%,
+    var(--warn) 87% 95%,
+    var(--danger) 95% 100%
+  );
+  box-shadow: inset 0 0 0 20px white;
+}
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 10px; margin-bottom: 4px; }
+
+/* ── MOBILE FRAME ── */
+.mobile-frame {
+  width: 290px; border-radius: 24px; border: 4px solid var(--border2);
+  overflow: hidden; background: var(--bg);
+  box-shadow: var(--shadow-md); margin: 0 auto;
+}
+.mobile-status { background: var(--navy); padding: 10px 16px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: rgba(255,255,255,0.7); }
+.mobile-body { padding: 14px; }
+.mobile-nav { background: var(--white); border-top: 1px solid var(--border); padding: 8px; display: flex; justify-content: space-around; }
+.mobile-nav-item { font-size: 10px; color: var(--text3); text-align: center; cursor: pointer; padding: 4px; }
+.mobile-nav-item.active { color: var(--blue); }
+.mobile-nav-icon { font-size: 18px; display: block; }
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text3);
+  padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+}
+
+/* ── COMPARE TABLE ── */
+.compare-table { width: 100%; border-collapse: collapse; }
+.compare-table th { padding: 12px 16px; text-align: left; font-size: 11px; font-weight: 700; background: var(--navy); color: #fff; }
+.compare-table th:first-child { border-radius: 10px 0 0 0; }
+.compare-table th:last-child { border-radius: 0 10px 0 0; }
+.compare-table td { padding: 10px 16px; font-size: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.compare-table tr:nth-child(even) td { background: var(--surface); }
+.compare-table tr:hover td { background: var(--blue-pale); }
+.check { color: var(--success); font-weight: 700; }
+.cross { color: var(--danger); font-weight: 700; }
+.partial { color: var(--warn); font-weight: 600; }
+
+/* ── DIVIDER ── */
+hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ── COLORS ── */
+.c-gate { color: #d97706; } .c-jc { color: var(--blue); } .c-mech { color: var(--success); }
+.c-body { color: var(--purple); } .c-wash { color: var(--cyan); } .c-mgr { color: #ea580c; } .c-md { color: #db2777; }
+.bg-gate { background: #d97706; } .bg-jc { background: var(--blue); } .bg-mech { background: var(--success); }
+.bg-body { background: var(--purple); } .bg-wash { background: var(--cyan); } .bg-mgr { background: #ea580c; } .bg-md { background: #db2777; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(15, 30, 80, 0.4); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--white); border-radius: 16px; padding: 24px;
+  width: 90%; max-width: 500px; box-shadow: 0 20px 60px rgba(37,99,235,0.2);
+  border: 1px solid var(--border); animation: modalIn .2s ease;
+}
+@keyframes modalIn { from { opacity:0; transform: scale(.94) translateY(12px); } to { opacity:1; transform: scale(1) translateY(0); } }
+.modal-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.modal-sub { font-size: 12px; color: var(--text2); margin-bottom: 16px; }
+.modal-close { float: right; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text3); margin-top: -4px; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 2000;
+  background: var(--navy); color: #fff;
+  padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  box-shadow: 0 8px 24px rgba(37,99,235,0.3);
+  transform: translateY(100px); opacity: 0;
+  transition: all .3s ease; max-width: 340px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { background: var(--success); }
+.toast.warn { background: var(--warn); }
+.toast.danger { background: var(--danger); }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODALS -->
+<!-- Assign Mechanic Modal -->
+<div class="modal-overlay" id="modal-assign">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-assign')">×</button>
+    <div class="modal-title">🔧 Assign Mechanic</div>
+    <div class="modal-sub" id="modal-assign-vehicle">Vehicle: TN09AB1234</div>
+    <div class="form-group">
+      <label class="wf-label">Select Mechanic</label>
+      <select class="wf-input" id="assign-mech-select">
+        <option>Ravi Kumar — Bay 1 (Available)</option>
+        <option>Suresh M. — Bay 2 (Available)</option>
+        <option>Manoj T. — Bay 3 (Busy)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="wf-label">Bay Number</label>
+      <select class="wf-input">
+        <option>Bay 1</option><option>Bay 2</option><option>Bay 3</option><option>Bay 4</option>
+      </select>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="confirmAssign()">✅ Confirm Assignment + Print Card</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-assign')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Job Card Detail Modal -->
+<div class="modal-overlay" id="modal-jobcard-detail">
+  <div class="modal" style="max-width:600px">
+    <button class="modal-close" onclick="closeModal('modal-jobcard-detail')">×</button>
+    <div class="modal-title">📋 Job Card — JC-2025-0042</div>
+    <div class="modal-sub">TN 09 AB 1234 · Rajesh Kumar · Maruti Swift 2019</div>
+    <div class="timeline" style="margin-top:12px">
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-title">Vehicle Entry</div><div class="tl-sub">09:15 AM by Gate Security</div></div>
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-title">Job Card Created</div><div class="tl-sub">09:22 AM by CRM Team · Est. ₹4,350</div></div>
+      <div class="tl-item"><div class="tl-dot active"></div><div class="tl-title">Mechanical Work</div><div class="tl-sub">Assigned to Ravi Kumar — Bay 1</div></div>
+      <div class="tl-item"><div class="tl-dot pending"></div><div class="tl-title">Water Wash</div><div class="tl-sub">Pending</div></div>
+      <div class="tl-item"><div class="tl-dot pending"></div><div class="tl-title">Delivery</div><div class="tl-sub">Expected 5:00 PM</div></div>
+    </div>
+    <hr>
+    <div class="sec-label" style="margin-top:12px">SERVICE ITEMS</div>
+    <div class="bill-row"><span class="bill-name">Engine Oil Change</span><span class="bill-qty">×1</span><span class="bill-price">₹1,500</span></div>
+    <div class="bill-row"><span class="bill-name">Brake Pad Replacement</span><span class="bill-qty">×1</span><span class="bill-price">₹2,500</span></div>
+    <div class="bill-row"><span class="bill-name">Air Filter Cleaning</span><span class="bill-qty">×1</span><span class="bill-price">₹350</span></div>
+    <div class="bill-total"><span style="color:var(--text2)">Total</span><span style="color:var(--blue);font-size:18px">₹4,350</span></div>
+    <div class="btn-group">
+      <button class="btn btn-ghost btn-sm" onclick="showToast('🖨 Printing job card...','')">🖨 Print</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-jobcard-detail')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Job Card Modal -->
+<div class="modal-overlay" id="modal-edit-jc">
+  <div class="modal" style="max-width:500px">
+    <button class="modal-close" onclick="closeModal('modal-edit-jc')">×</button>
+    <div class="modal-title">✏️ Edit Job Card</div>
+    <div class="modal-sub">Only Supervisor / Manager / MD can edit after submission</div>
+    <div class="alert alert-info"><span class="alert-icon">🔐</span>You are editing as Manager — all changes are logged.</div>
+    <div class="form-group"><label class="wf-label">Add Service Item</label><input class="wf-input" placeholder="Search service items…"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="wf-label">Price (₹)</label><input class="wf-input" value="1500"></div>
+      <div class="form-group"><label class="wf-label">Qty</label><input class="wf-input" value="1" style="width:60px"></div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="closeModal('modal-edit-jc');showToast('✅ Job card updated successfully','success')">Save Changes</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-edit-jc')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- WA Approval Modal -->
+<div class="modal-overlay" id="modal-wa">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-wa')">×</button>
+    <div class="modal-title">📱 Send WhatsApp Approval</div>
+    <div class="modal-sub" id="modal-wa-vehicle">Vehicle: KA01MX5678 — Priya S.</div>
+    <div class="form-group"><label class="wf-label">Additional Work Found</label><input class="wf-input" value="Clutch Plate Replacement" id="wa-work-item"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="wf-label">Estimated Cost (₹)</label><input class="wf-input" value="3,500" id="wa-cost"></div>
+      <div class="form-group"><label class="wf-label">Send As</label><select class="wf-input"><option>Text Message</option><option>Voice Note</option></select></div>
+    </div>
+    <div class="wa-panel" style="margin-bottom:14px">
+      <div class="wa-header">📱 WhatsApp Preview</div>
+      <div class="wa-bubble">Hi, your vehicle is being serviced. Our mechanic found an additional issue:<br><br><strong>Clutch Plate Replacement — ₹3,500</strong><br><br>Reply <strong>APPROVE</strong> or <strong>DECLINE</strong></div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-success" onclick="closeModal('modal-wa');showToast('📱 WhatsApp message sent to customer','success')">📤 Send WhatsApp</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-wa')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Move to Wash Modal -->
+<div class="modal-overlay" id="modal-next-step">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-next-step')">×</button>
+    <div class="modal-title">✅ Mechanical Work Complete</div>
+    <div class="modal-sub">Select next step for vehicle</div>
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <div onclick="nextStep('bodyshop')" style="flex:1;padding:18px;border:2px solid var(--border);border-radius:10px;cursor:pointer;text-align:center;transition:all .15s" onmouseover="this.style.borderColor='var(--purple)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:28px;margin-bottom:8px">🔨</div>
+        <div style="font-weight:700;color:var(--purple)">Body Shop</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px">Heavy damage / FC body work required</div>
+      </div>
+      <div onclick="nextStep('waterwash')" style="flex:1;padding:18px;border:2px solid var(--border);border-radius:10px;cursor:pointer;text-align:center;transition:all .15s" onmouseover="this.style.borderColor='var(--cyan)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:28px;margin-bottom:8px">💧</div>
+        <div style="font-weight:700;color:var(--cyan)">Water Wash</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px">No body work — send directly to wash</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gate Entry Success Modal -->
+<div class="modal-overlay" id="modal-gate-success">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:48px;margin-bottom:12px">✅</div>
+    <div class="modal-title" style="text-align:center">Vehicle Entry Logged!</div>
+    <div class="modal-sub" style="text-align:center;margin-bottom:16px">
+      <strong id="gate-plate">TN 09 AB 1234</strong> has been added to the Job Card Pending Queue.<br>
+      Job card team has been notified. Timer started (10 min).
+    </div>
+    <div class="alert alert-info"><span class="alert-icon">⏱</span>If job card not created in 10 minutes, automatic alert will be sent to Supervisor & Manager.</div>
+    <div class="btn-group" style="justify-content:center;margin-top:16px">
+      <button class="btn btn-primary" onclick="closeModal('modal-gate-success')">Log Another Vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- Wash Complete Modal -->
+<div class="modal-overlay" id="modal-wash-complete">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:48px;margin-bottom:12px">🎉</div>
+    <div class="modal-title" style="text-align:center">Wash Complete!</div>
+    <div class="modal-sub" style="text-align:center;margin-bottom:16px">
+      Vehicle <strong id="wash-plate">KA01MX5678</strong> is ready for delivery.<br>Job completion notification sent to Manager.
+    </div>
+    <div class="alert alert-success"><span class="alert-icon">✅</span>Vehicle status updated to <strong>Job Complete</strong>. Customer delivery queue updated.</div>
+    <div class="btn-group" style="justify-content:center;margin-top:16px">
+      <button class="btn btn-success" onclick="closeModal('modal-wash-complete')">Back to Queue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="logo">VSMS<span>.</span>wire</div>
+  <span class="header-badge">Interactive Prototype</span>
+  <span class="header-badge" style="background:#ecfeff;border-color:#a5f3fc;color:#0e7490;">Vehicle Service Management System</span>
+  <div class="header-right">
+    <div class="notif-btn" onclick="showTab('manager')">🔔<div class="notif-badge">5</div></div>
+    <div class="avatar" style="background:var(--blue)">AD</div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showTab('overview')" id="tab-overview"><span class="role-dot" style="background:#64748b"></span>Overview</div>
+  <div class="nav-tab" onclick="showTab('gate')" id="tab-gate"><span class="role-dot bg-gate"></span>Gate Security</div>
+  <div class="nav-tab" onclick="showTab('jobcard')" id="tab-jobcard"><span class="role-dot bg-jc"></span>Job Card Team</div>
+  <div class="nav-tab" onclick="showTab('mech')" id="tab-mech"><span class="role-dot bg-mech"></span>Mech Supervisor</div>
+  <div class="nav-tab" onclick="showTab('body')" id="tab-body"><span class="role-dot bg-body"></span>Bodyshop Supervisor</div>
+  <div class="nav-tab" onclick="showTab('wash')" id="tab-wash"><span class="role-dot bg-wash"></span>Waterwash Supervisor</div>
+  <div class="nav-tab" onclick="showTab('manager')" id="tab-manager"><span class="role-dot bg-mgr"></span>Manager</div>
+  <div class="nav-tab" onclick="showTab('md')" id="tab-md"><span class="role-dot bg-md"></span>MD Dashboard</div>
+  <div class="nav-tab" onclick="showTab('compare')" id="tab-compare">⚙ .NET vs SPFx</div>
+</div>
+
+<div class="main">
+
+<!-- ══════ OVERVIEW ══════ -->
+<div class="screen-section active" id="screen-overview">
+  <div class="page-title">System Workflow Overview</div>
+  <div class="page-sub">End-to-end vehicle service lifecycle across all 7 roles · Click any step or role to navigate</div>
+
+  <div class="flow-steps">
+    <div class="flow-step done" onclick="showTab('gate')" style="cursor:pointer" title="Go to Gate Security">🚗<div class="flow-step-label">Vehicle Entry<br>Gate Security</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step done" onclick="showTab('jobcard')" style="cursor:pointer">📋<div class="flow-step-label">Job Card<br>CRM Team</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step active" onclick="showTab('mech')" style="cursor:pointer">🔧<div class="flow-step-label">Mechanical<br>Mech Supervisor</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step pending" onclick="showTab('mech')" style="cursor:pointer">📱<div class="flow-step-label">Approvals<br>WhatsApp</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step pending" onclick="showTab('body')" style="cursor:pointer">🔨<div class="flow-step-label">Body Shop<br>If Required</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step pending" onclick="showTab('wash')" style="cursor:pointer">💧<div class="flow-step-label">Water Wash<br>Wash Supervisor</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step pending">🎉<div class="flow-step-label">Delivery<br>Completed</div></div>
+  </div>
+
+  <div class="grid-2" style="gap:16px">
+    <div class="card">
+      <div class="card-title">User Roles & Access — Click to navigate</div>
+      <table class="wf-table">
+        <thead><tr><th>Role</th><th>Device</th><th>Key Actions</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="c-gate">● Gate Security</span></td>
+            <td>📱 Mobile</td>
+            <td>Log vehicle entry, show-up time</td>
+            <td><button class="btn btn-blue-outline btn-xs" onclick="showTab('gate')">View →</button></td>
+          </tr>
+          <tr>
+            <td><span class="c-jc">● Job Card Team</span></td>
+            <td>📟 Tablet</td>
+            <td>Create job cards, photos, signature</td>
+            <td><button class="btn btn-blue-outline btn-xs" onclick="showTab('jobcard')">View →</button></td>
+          </tr>
+          <tr>
+            <td><span class="c-mech">● Mech Supervisor</span></td>
+            <td>📟 Tablet</td>
+            <td>Assign mechanics, approvals, status</td>
+            <td><button class="btn btn-blue-outline btn-xs" onclick="showTab('mech')">View →</button></td>
+          </tr>
+          <tr>
+            <td><span class="c-body">● Bodyshop Supervisor</span></td>
+            <td>📟 Tablet</td>
+            <td>Body repairs, customer approvals</td>
+            <td><button class="btn btn-blue-outline btn-xs" onclick="showTab('body')">View →</button></td>
+          </tr>
+          <tr>
+            <td><span class="c-wash">● Wash Supervisor</span></td>
+            <td>📟 Tablet</td>
+            <td>Pick vehicles, wash, mark complete</td>
+            <td><button class="btn btn-blue-outline btn-xs" onclick="showTab('wash')">View →</button></td>
+          </tr>
+          <tr>
+            <td><span class="c-mgr">● Manager</span></td>
+            <td>🖥 Desktop</td>
+            <td>Live dashboard, alerts, edit job cards</td>
+            <td><button class="btn btn-blue-outline btn-xs" onclick="showTab('manager')">View →</button></td>
+          </tr>
+          <tr>
+            <td><span class="c-md">● MD</span></td>
+            <td>🖥 Desktop</td>
+            <td>Full visibility, analytics, reports</td>
+            <td><button class="btn btn-blue-outline btn-xs" onclick="showTab('md')">View →</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Notification Rules</div>
+      <div class="alert alert-warn"><span class="alert-icon">⏱</span><div><strong>Job Card &gt; 10 min</strong> — Alert sent to Mech Supervisor & Manager</div></div>
+      <div class="alert alert-warn"><span class="alert-icon">💧</span><div><strong>Wash wait &gt; 15–20 min</strong> — Alert sent to Floor Supervisor & Manager</div></div>
+      <div class="alert alert-info"><span class="alert-icon">📱</span><div><strong>Customer Approvals</strong> — WhatsApp Text or Voice Note</div></div>
+      <div class="alert alert-success"><span class="alert-icon">✅</span><div><strong>Job Complete</strong> — Internal push notification to Manager</div></div>
+      <hr>
+      <div class="card-title" style="margin-top:14px">Today's Snapshot</div>
+      <div class="grid-4">
+        <div class="stat-card"><div class="stat-val" style="color:var(--text)">23</div><div class="stat-lbl">Total</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success)">9</div><div class="stat-lbl">Done</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warn)">11</div><div class="stat-lbl">Active</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger)">3</div><div class="stat-lbl">Delayed</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ GATE SECURITY ══════ -->
+<div class="screen-section" id="screen-gate">
+  <div class="role-intro">
+    <div class="role-icon-big" style="background:#fef3c7">🚧</div>
+    <div>
+      <div class="role-name c-gate">Gate Security</div>
+      <div class="role-desc">Records vehicle entry · Mobile device · Starts job card creation timer</div>
+    </div>
+    <div class="role-badges" style="margin-left:auto">
+      <span class="tech-badge net-badge">.NET – Mobile Razor/PWA</span>
+      <span class="tech-badge spfx-badge">SPFx – Adaptive Card</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="align-items:start">
+    <div>
+      <div class="mobile-frame">
+        <div class="mobile-status"><span>9:41 AM</span><span>VSMS Gate</span><span>📶</span></div>
+        <div class="mobile-body">
+          <div class="topbar" style="border-radius:8px;margin-bottom:12px">
+            <div class="topbar-title">🚧 Vehicle Entry</div>
+            <div class="topbar-right">
+              <div class="notif-btn" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3)">🔔<div class="notif-badge">2</div></div>
+              <div class="avatar" style="background:rgba(255,255,255,0.25);font-size:10px">GS</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="wf-label">Vehicle Registration Number *</label>
+            <input class="wf-input" id="gate-input-plate" type="text" placeholder="e.g. TN 09 AB 1234" value="TN 09 AB 1234">
+          </div>
+          <div class="form-group">
+            <label class="wf-label">Show-up Time</label>
+            <input class="wf-input filled" id="gate-input-time" value="09:41 AM · Auto-captured" readonly>
+          </div>
+          <div class="form-group">
+            <label class="wf-label">Entry Type</label>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-primary btn-sm" id="type-service" onclick="selectEntryType('service',this)">Service</button>
+              <button class="btn btn-ghost btn-sm" id="type-pickup" onclick="selectEntryType('pickup',this)">Pickup</button>
+              <button class="btn btn-ghost btn-sm" id="type-enquiry" onclick="selectEntryType('enquiry',this)">Enquiry</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="wf-label">Remarks (Optional)</label>
+            <input class="wf-input" type="text" placeholder="Enter any notes…">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px" onclick="submitGateEntry()">✅ Submit Vehicle Entry</button>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:6px" onclick="showTabSub('gate-log')">📋 View Today's Log</button>
+        </div>
+        <div class="mobile-nav">
+          <div class="mobile-nav-item active" onclick="showTabSub('gate-form')"><span class="mobile-nav-icon">🚗</span>Entry</div>
+          <div class="mobile-nav-item" onclick="showTabSub('gate-log')"><span class="mobile-nav-icon">📋</span>Log</div>
+          <div class="mobile-nav-item" onclick="showTab('manager')"><span class="mobile-nav-icon">🔔</span>Alerts</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">Today's Entry Log</div>
+        <div class="queue-card">
+          <div class="queue-plate">TN 09 AB 1234</div>
+          <div class="queue-info">
+            <div class="queue-name">Rajesh Kumar</div>
+            <div class="queue-sub">Arrived 09:15 AM · Service</div>
+          </div>
+          <span class="pill pill-active">In Service</span>
+        </div>
+        <div class="queue-card" style="border-color:var(--danger-border)">
+          <div class="queue-plate urgent">TN 22 CK 9087</div>
+          <div class="queue-info">
+            <div class="queue-name">Mohan Raj</div>
+            <div class="queue-sub" style="color:var(--danger)">⏱ 13 min — ALERT SENT</div>
+          </div>
+          <span class="pill pill-delay">JC Pending</span>
+        </div>
+        <div class="queue-card">
+          <div class="queue-plate">KA 01 MN 3344</div>
+          <div class="queue-info">
+            <div class="queue-name">Anita Nair</div>
+            <div class="queue-sub">Arrived 08:50 AM · Service</div>
+          </div>
+          <span class="pill pill-done">Completed</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">System Behaviour</div>
+        <div class="alert alert-info"><span class="alert-icon">📌</span>After entry, vehicle is placed in <strong>Job Card Pending Queue</strong> automatically.</div>
+        <div class="alert alert-warn"><span class="alert-icon">⏱</span>If job card not created in <strong>10 minutes</strong>, alert sent to Mech Supervisor & Manager.</div>
+        <div style="margin-top:12px;padding:12px;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:8px;font-size:12px">
+          <div style="font-weight:700;color:var(--warn);margin-bottom:4px">🔔 Alert Example</div>
+          <div>"Vehicle <strong>TN 22 CK 9087</strong> has arrived but job card is not created within 10 minutes."</div>
+          <div style="margin-top:8px;display:flex;gap:6px">
+            <span class="pill pill-pending">→ Mech Supervisor</span>
+            <span class="pill pill-active">→ Manager</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ JOB CARD TEAM ══════ -->
+<div class="screen-section" id="screen-jobcard">
+  <div class="role-intro">
+    <div class="role-icon-big" style="background:#eff6ff">📋</div>
+    <div>
+      <div class="role-name c-jc">Customer Relationship / Job Card Team</div>
+      <div class="role-desc">6-step job card wizard · Tablet · Digital approval · Photo upload</div>
+    </div>
+    <div class="role-badges" style="margin-left:auto">
+      <span class="tech-badge net-badge">.NET – Multi-step Razor + EF Core</span>
+      <span class="tech-badge spfx-badge">SPFx – React multi-step webpart</span>
+    </div>
+  </div>
+
+  <!-- Stepper -->
+  <div class="card">
+    <div class="card-title">Job Card Wizard — 6 Steps</div>
+    <div class="stepper" id="jc-stepper">
+      <div class="step-wrap"><div class="step-circle done" id="step1">✓</div><div class="step-label">Vehicle Info</div></div>
+      <div class="step-line done"></div>
+      <div class="step-wrap"><div class="step-circle done" id="step2">✓</div><div class="step-label">Customer Details</div></div>
+      <div class="step-line done"></div>
+      <div class="step-wrap"><div class="step-circle active" id="step3">3</div><div class="step-label">Services</div></div>
+      <div class="step-line" id="step3-line"></div>
+      <div class="step-wrap"><div class="step-circle" id="step4">4</div><div class="step-label">Bill Preview</div></div>
+      <div class="step-line" id="step4-line"></div>
+      <div class="step-wrap"><div class="step-circle" id="step5">5</div><div class="step-label">Approval</div></div>
+      <div class="step-line" id="step5-line"></div>
+      <div class="step-wrap"><div class="step-circle" id="step6">6</div><div class="step-label">Photos & Submit</div></div>
+    </div>
+  </div>
+
+  <!-- Step panels -->
+  <div id="jc-step-3" class="card">
+    <div class="card-title">Step 3 — Vehicle & Customer Information</div>
+    <div style="background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;padding:12px;margin-bottom:14px;font-size:12px">
+      <div style="font-size:10px;font-weight:700;color:var(--success);margin-bottom:8px">✓ STEPS 1 & 2 COMPLETED</div>
+      <div class="form-row-3">
+        <div><span style="color:var(--text3)">Vehicle:</span> <strong>TN 22 CK 9087</strong></div>
+        <div><span style="color:var(--text3)">Owner:</span> <strong>Mohan Raj</strong></div>
+        <div><span style="color:var(--text3)">Model:</span> Maruti Swift 2019</div>
+        <div><span style="color:var(--text3)">Mobile:</span> +91 98765 43210</div>
+        <div><span style="color:var(--text3)">Delivery:</span> 25 Jun, 5:00 PM</div>
+        <div><span style="color:var(--text3)">Prev Service:</span> 22 Mar 2024</div>
+      </div>
+    </div>
+    <div class="sec-label">SERVICE / COMPLAINT SELECTION</div>
+    <table class="wf-table" style="margin-bottom:10px">
+      <thead><tr><th>#</th><th>Service Item</th><th>Category</th><th>Unit Price</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+      <tbody id="jc-service-table">
+        <tr>
+          <td class="mono">01</td>
+          <td>Engine Oil Change (5W-30)</td>
+          <td><span class="pill pill-active">Mechanical</span></td>
+          <td class="mono">₹1,500</td>
+          <td><input class="wf-input" style="width:50px;padding:4px 6px;text-align:center" value="1" onchange="updateTotal()"></td>
+          <td class="mono" style="color:var(--success)">₹1,500</td>
+          <td><button class="btn btn-danger btn-xs" onclick="removeServiceRow(this)">✕</button></td>
+        </tr>
+        <tr>
+          <td class="mono">02</td>
+          <td>Brake Pad Replacement</td>
+          <td><span class="pill pill-active">Mechanical</span></td>
+          <td class="mono">₹2,500</td>
+          <td><input class="wf-input" style="width:50px;padding:4px 6px;text-align:center" value="1" onchange="updateTotal()"></td>
+          <td class="mono" style="color:var(--success)">₹2,500</td>
+          <td><button class="btn btn-danger btn-xs" onclick="removeServiceRow(this)">✕</button></td>
+        </tr>
+        <tr>
+          <td class="mono">03</td>
+          <td>Air Filter Cleaning</td>
+          <td><span class="pill pill-active">Mechanical</span></td>
+          <td class="mono">₹350</td>
+          <td><input class="wf-input" style="width:50px;padding:4px 6px;text-align:center" value="1" onchange="updateTotal()"></td>
+          <td class="mono" style="color:var(--success)">₹350</td>
+          <td><button class="btn btn-danger btn-xs" onclick="removeServiceRow(this)">✕</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="display:flex;gap:8px;align-items:center">
+      <select class="wf-input" id="add-service-select" style="flex:1">
+        <option value="">+ Search & add service item…</option>
+        <option value="AC Gas Recharge|3200">AC Gas Recharge — ₹3,200</option>
+        <option value="Coolant Top-up|450">Coolant Top-up — ₹450</option>
+        <option value="Tyre Rotation|800">Tyre Rotation — ₹800</option>
+        <option value="Battery Check|200">Battery Check — ₹200</option>
+      </select>
+      <button class="btn btn-blue-outline" onclick="addServiceItem()">+ Add</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:14px;padding-top:14px;border-top:2px solid var(--border)">
+      <span style="color:var(--text2);margin-right:16px;font-size:13px">Approximate Total:</span>
+      <span id="jc-total" style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--blue)">₹4,350</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-ghost">← Back</button>
+      <button class="btn btn-primary" onclick="jcNextStep()">Next: Bill Preview & Approval →</button>
+    </div>
+  </div>
+
+  <div id="jc-step-4" class="card" style="display:none">
+    <div class="card-title">Step 4 — Bill Preview & Customer Approval</div>
+    <div class="grid-2">
+      <div>
+        <div class="sec-label">BILL PREVIEW</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px">
+          <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:10px">
+            <span style="font-family:var(--mono);font-size:11px;color:var(--text3)">Job Card:</span>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--blue)">JC-2025-0042</span>
+          </div>
+          <div class="bill-row"><span class="bill-name">Engine Oil Change</span><span class="bill-qty">×1</span><span class="bill-price">₹1,500</span></div>
+          <div class="bill-row"><span class="bill-name">Brake Pad Replacement</span><span class="bill-qty">×1</span><span class="bill-price">₹2,500</span></div>
+          <div class="bill-row"><span class="bill-name">Air Filter Cleaning</span><span class="bill-qty">×1</span><span class="bill-price">₹350</span></div>
+          <div class="bill-total"><span style="color:var(--text2)">Approx. Total</span><span style="color:var(--blue);font-size:20px">₹4,350</span></div>
+          <div style="font-size:10px;color:var(--text3);margin-top:8px">* Final bill may vary after inspection</div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-label">CUSTOMER SIGNATURE</div>
+        <div style="border:2px dashed var(--border2);border-radius:10px;padding:20px;text-align:center;background:var(--surface);cursor:pointer" onclick="this.style.borderColor='var(--blue)';this.innerHTML='<div style=\'font-size:24px;font-style:italic;font-family:Georgia;color:var(--text)\'>Mohan Raj</div><div style=\'width:120px;height:1px;background:var(--text2);margin:6px auto\'></div><div style=\'font-size:9px;color:var(--text3)\'>Signed digitally</div>'">
+          <div style="font-size:28px;color:var(--text3)">✍️</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:8px">Tap for customer signature</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn btn-ghost btn-sm" style="flex:1" onclick="showToast('🖨 Printing job card...','')">🖨 Print Card</button>
+          <button class="btn btn-ghost btn-sm" style="flex:1">📝 Physical Sign</button>
+        </div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-ghost" onclick="jcPrevStep()">← Back</button>
+      <button class="btn btn-primary" onclick="jcNextStep()">Next: Vehicle Photos →</button>
+    </div>
+  </div>
+
+  <div id="jc-step-5" class="card" style="display:none">
+    <div class="card-title">Step 5 & 6 — Vehicle Photos & Submit</div>
+    <div class="sec-label">CAPTURE VEHICLE PHOTOS</div>
+    <div class="photo-grid" style="margin-bottom:14px">
+      <div class="photo-slot filled" onclick="showToast('📷 Photo: Front View captured','success')">📷<span>Front View</span></div>
+      <div class="photo-slot filled" onclick="showToast('📷 Photo: Rear View captured','success')">📷<span>Rear View</span></div>
+      <div class="photo-slot" onclick="this.classList.add('filled');this.innerHTML='📷<span>Left Side</span>';showToast('📷 Photo added','success')">+<span>Left Side</span></div>
+      <div class="photo-slot" onclick="this.classList.add('filled');this.innerHTML='📷<span>Right Side</span>';showToast('📷 Photo added','success')">+<span>Right Side</span></div>
+      <div class="photo-slot" onclick="this.classList.add('filled');this.innerHTML='📷<span>Damage 1</span>';showToast('📷 Photo added','success')">+<span>Damage</span></div>
+      <div class="photo-slot" onclick="this.classList.add('filled');this.innerHTML='📷<span>Interior</span>';showToast('📷 Photo added','success')">+<span>Interior</span></div>
+      <div class="photo-slot" onclick="this.classList.add('filled');this.innerHTML='📷<span>Odometer</span>';showToast('📷 Photo added','success')">+<span>Odometer</span></div>
+      <div class="photo-slot">+<span>Add More</span></div>
+    </div>
+    <div class="alert alert-info"><span class="alert-icon">ℹ️</span>After submission, this job card moves to <strong>Mechanical Bay Queue</strong>. Job Card Team loses edit access.</div>
+    <div class="btn-group">
+      <button class="btn btn-ghost" onclick="jcPrevStep()">← Back</button>
+      <button class="btn btn-success" onclick="submitJobCard()" style="padding:10px 24px">🚀 Submit Job Card → Mechanical Queue</button>
+      <button class="btn btn-ghost" onclick="showToast('💾 Draft saved','')">💾 Save Draft</button>
+    </div>
+  </div>
+
+  <!-- Queue Panel -->
+  <div class="card">
+    <div class="card-title">Job Card Pending Queue — Vehicles Waiting</div>
+    <div class="queue-card" style="border-color:var(--danger-border)">
+      <div class="queue-plate urgent">TN 22 CK 9087</div>
+      <div class="queue-info">
+        <div class="queue-name">Mohan Raj — Maruti Swift 2019</div>
+        <div class="queue-sub" style="color:var(--danger)">⏱ Waiting 13 min — OVERDUE (Alert sent to Supervisor)</div>
+      </div>
+      <div class="queue-actions">
+        <button class="btn btn-primary btn-sm" onclick="showToast('📋 Creating job card for TN 22 CK 9087…','')">Create Job Card</button>
+      </div>
+    </div>
+    <div class="queue-card">
+      <div class="queue-plate">MH 12 AB 7654</div>
+      <div class="queue-info">
+        <div class="queue-name">Priya Sharma — Honda City</div>
+        <div class="queue-sub">Waiting 3 min</div>
+      </div>
+      <div class="queue-actions">
+        <button class="btn btn-primary btn-sm" onclick="showToast('📋 Creating job card for MH 12 AB 7654…','')">Create Job Card</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MECH SUPERVISOR ══════ -->
+<div class="screen-section" id="screen-mech">
+  <div class="role-intro">
+    <div class="role-icon-big" style="background:#ecfdf5">🔧</div>
+    <div>
+      <div class="role-name c-mech">Mechanical Floor Supervisor</div>
+      <div class="role-desc">Click any job row to open full detail · Assign mechanic · Additional work · WhatsApp approvals</div>
+    </div>
+    <div class="role-badges" style="margin-left:auto">
+      <span class="tech-badge net-badge">.NET – SignalR live queue</span>
+      <span class="tech-badge spfx-badge">SPFx – List-backed webpart</span>
+    </div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div id="mech-list-view">
+    <div class="grid-4" style="margin-bottom:16px">
+      <div class="stat-card"><div class="stat-val c-jc">8</div><div class="stat-lbl">In Queue</div><div class="stat-bar"><div class="stat-fill" style="width:50%;background:var(--blue)"></div></div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--warn)">3</div><div class="stat-lbl">Active Repairs</div><div class="stat-bar"><div class="stat-fill" style="width:30%;background:var(--warn)"></div></div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--danger)">2</div><div class="stat-lbl">Approval Pending</div><div class="stat-bar"><div class="stat-fill" style="width:20%;background:var(--danger)"></div></div></div>
+      <div class="stat-card"><div class="stat-val c-mech">5</div><div class="stat-lbl">Completed Today</div><div class="stat-bar"><div class="stat-fill" style="width:62%;background:var(--success)"></div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔧 Mechanical Job Queue — Click a row to open full detail</div>
+      <table class="wf-table" id="mech-job-table">
+        <thead>
+          <tr>
+            <th>Vehicle No.</th><th>Customer</th><th>Vehicle</th><th>Services</th><th>Mechanic</th><th>Bay</th><th>Status</th><th>Delivery</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="job-row" onclick="openMechDetail('j1')" style="cursor:pointer" title="Click to open full job details">
+            <td><span class="mono" style="color:var(--blue);font-weight:700">TN 09 AB 1234</span></td>
+            <td><div style="font-weight:600">Rajesh Kumar</div><div style="font-size:10px;color:var(--text3)">+91 98765 43210</div></td>
+            <td>Maruti Swift 2019<br><span style="font-size:10px;color:var(--text3)">White · Petrol</span></td>
+            <td style="font-size:11px">Oil Change, Brake Pad, Air Filter</td>
+            <td><span class="pill pill-pending">Unassigned</span></td>
+            <td>—</td>
+            <td><span class="pill pill-pending">In Queue</span></td>
+            <td class="mono" style="font-size:11px">5:00 PM</td>
+            <td><button class="btn btn-primary btn-xs" onclick="event.stopPropagation();openMechDetail('j1')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openMechDetail('j2')" style="cursor:pointer;background:rgba(239,246,255,0.5)" title="Click to open full job details">
+            <td><span class="mono" style="color:var(--blue);font-weight:700">KA 01 MX 5678</span></td>
+            <td><div style="font-weight:600">Priya Sharma</div><div style="font-size:10px;color:var(--text3)">+91 87654 32109</div></td>
+            <td>Honda City 2021<br><span style="font-size:10px;color:var(--text3)">Silver · Petrol</span></td>
+            <td style="font-size:11px">Engine Checkup, Coolant</td>
+            <td><span class="pill pill-active">Ravi Kumar</span></td>
+            <td><span class="mono" style="font-size:11px">Bay 1</span></td>
+            <td><span class="pill pill-pending" style="background:#fef9c3;color:#854d0e;border-color:#fde047">⚠ Approval</span></td>
+            <td class="mono" style="font-size:11px">3:00 PM</td>
+            <td><button class="btn btn-warn btn-xs" onclick="event.stopPropagation();openMechDetail('j2')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openMechDetail('j3')" style="cursor:pointer" title="Click to open full job details">
+            <td><span class="mono" style="color:var(--blue);font-weight:700">MH 02 XY 9012</span></td>
+            <td><div style="font-weight:600">Arun Pillai</div><div style="font-size:10px;color:var(--text3)">+91 76543 21098</div></td>
+            <td>Hyundai i20 2022<br><span style="font-size:10px;color:var(--text3)">Red · Diesel</span></td>
+            <td style="font-size:11px">Full Service Package</td>
+            <td><span class="pill pill-active">Suresh M.</span></td>
+            <td><span class="mono" style="font-size:11px">Bay 2</span></td>
+            <td><span class="pill pill-active">In Progress</span></td>
+            <td class="mono" style="font-size:11px">Tomorrow 10 AM</td>
+            <td><button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openMechDetail('j3')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openMechDetail('j4')" style="cursor:pointer;background:rgba(239,246,255,0.5)" title="Click to open full job details">
+            <td><span class="mono" style="color:var(--blue);font-weight:700">DL 01 BC 3344</span></td>
+            <td><div style="font-weight:600">Meena S.</div><div style="font-size:10px;color:var(--text3)">+91 65432 10987</div></td>
+            <td>Tata Nexon 2020<br><span style="font-size:10px;color:var(--text3)">Blue · Diesel</span></td>
+            <td style="font-size:11px">Tyre Rotation, Battery Check</td>
+            <td><span class="pill pill-pending">Unassigned</span></td>
+            <td>—</td>
+            <td><span class="pill pill-pending">In Queue</span></td>
+            <td class="mono" style="font-size:11px">4:00 PM</td>
+            <td><button class="btn btn-primary btn-xs" onclick="event.stopPropagation();openMechDetail('j4')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openMechDetail('j5')" style="cursor:pointer" title="Click to open full job details">
+            <td><span class="mono" style="color:var(--success);font-weight:700">TN 33 PQ 7788</span></td>
+            <td><div style="font-weight:600">Vikram Rajan</div><div style="font-size:10px;color:var(--text3)">+91 54321 09876</div></td>
+            <td>Maruti Baleno 2023<br><span style="font-size:10px;color:var(--text3)">Grey · Petrol</span></td>
+            <td style="font-size:11px">AC Service, Oil Change</td>
+            <td><span class="pill pill-active">Manoj T.</span></td>
+            <td><span class="mono" style="font-size:11px">Bay 3</span></td>
+            <td><span class="pill pill-done">✅ Done</span></td>
+            <td class="mono" style="font-size:11px">12:00 PM ✓</td>
+            <td><button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openMechDetail('j5')">Open →</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DETAIL VIEW (hidden by default) -->
+  <div id="mech-detail-view" style="display:none">
+    <!-- Back button + header -->
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <button class="btn btn-ghost" onclick="closeMechDetail()">← Back to Queue</button>
+      <div style="flex:1">
+        <div style="font-size:18px;font-weight:700;color:var(--navy)" id="mech-detail-title">TN 09 AB 1234 — Rajesh Kumar</div>
+        <div style="font-size:12px;color:var(--text2)" id="mech-detail-sub">Job Card: JC-2025-0042 · Maruti Swift 2019 · White · Petrol</div>
+      </div>
+      <span id="mech-detail-status" class="pill pill-pending">In Queue</span>
+      <button class="btn btn-ghost btn-sm" onclick="showToast('🖨 Printing job card…','')">🖨 Print</button>
+    </div>
+
+    <!-- Two-column layout: LEFT=detail, RIGHT=progress -->
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start">
+
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- Vehicle & Customer Info -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">🚗 Vehicle & Customer Details</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+            <div style="padding:12px;border-right:1px solid var(--border)">
+              <div class="sec-label" style="border:none;padding-bottom:6px;margin-bottom:10px">CUSTOMER</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px" id="mech-cust-avatar">RK</div>
+                <div>
+                  <div style="font-weight:700;font-size:14px" id="mech-cust-name">Rajesh Kumar</div>
+                  <div style="font-size:11px;color:var(--text3)" id="mech-cust-phone">+91 98765 43210</div>
+                </div>
+              </div>
+              <div style="font-size:12px;line-height:2.2">
+                <div><span style="color:var(--text3);width:110px;display:inline-block">Job Card No.:</span> <strong id="mech-jc-no" class="mono">JC-2025-0042</strong></div>
+                <div><span style="color:var(--text3);width:110px;display:inline-block">Entry Time:</span> <span id="mech-entry-time">09:15 AM</span></div>
+                <div><span style="color:var(--text3);width:110px;display:inline-block">Est. Delivery:</span> <strong id="mech-delivery">Today 5:00 PM</strong></div>
+                <div><span style="color:var(--text3);width:110px;display:inline-block">Prev Service:</span> <span id="mech-prev">22 Mar 2024 – Oil Change</span></div>
+              </div>
+            </div>
+            <div style="padding:12px">
+              <div class="sec-label" style="border:none;padding-bottom:6px;margin-bottom:10px">VEHICLE</div>
+              <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:var(--navy);letter-spacing:1px;margin-bottom:8px" id="mech-plate-big">TN 09 AB 1234</div>
+              <div style="font-size:12px;line-height:2.2">
+                <div><span style="color:var(--text3);width:90px;display:inline-block">Make/Model:</span> <strong id="mech-vehicle">Maruti Swift 2019</strong></div>
+                <div><span style="color:var(--text3);width:90px;display:inline-block">Colour:</span> <span id="mech-colour">White</span></div>
+                <div><span style="color:var(--text3);width:90px;display:inline-block">Fuel:</span> <span id="mech-fuel">Petrol</span></div>
+                <div><span style="color:var(--text3);width:90px;display:inline-block">Mechanic:</span> <span id="mech-assigned">Unassigned</span></div>
+                <div><span style="color:var(--text3);width:90px;display:inline-block">Bay:</span> <span id="mech-bay">—</span></div>
+              </div>
+              <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="openAssign(document.getElementById('mech-plate-big').textContent)">👤 Assign / Reassign Mechanic</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Current Job Items -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">📋 Current Job Items</div>
+          <table class="wf-table" id="mech-detail-items">
+            <thead><tr><th>#</th><th>Service Item</th><th>Category</th><th>Price</th><th>Qty</th><th>Status</th></tr></thead>
+            <tbody id="mech-items-body">
+              <!-- populated by JS -->
+            </tbody>
+          </table>
+          <div style="display:flex;justify-content:flex-end;padding-top:10px;border-top:2px solid var(--border);margin-top:4px">
+            <span style="color:var(--text2);margin-right:12px;font-size:12px">Confirmed Total:</span>
+            <span id="mech-confirmed-total" style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--blue)">₹4,350</span>
+          </div>
+        </div>
+
+        <!-- Additional Work Section -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">➕ Additional Work Identified by Mechanic</div>
+
+          <!-- Existing pending item if any -->
+          <div id="mech-addl-pending" style="display:none;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:8px;padding:12px;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span style="font-weight:700;font-size:13px" id="mech-addl-item-name">Clutch Plate Replacement</span>
+              <span class="pill pill-pending" id="mech-addl-item-status">Awaiting Approval</span>
+            </div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:8px">Est. Cost: <strong id="mech-addl-item-cost">₹3,500</strong> · Reported by: Ravi Kumar</div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-success btn-sm" onclick="markAdditionalApproved()">✅ Mark Approved</button>
+              <button class="btn btn-danger btn-sm" onclick="markAdditionalDeclined()">❌ Mark Declined</button>
+            </div>
+          </div>
+
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px">
+            <div class="form-row" style="margin-bottom:10px">
+              <div class="form-group" style="margin:0">
+                <label class="wf-label">Work Item Description</label>
+                <input class="wf-input" id="addl-work-name" placeholder="e.g. Clutch Plate Replacement">
+              </div>
+              <div class="form-group" style="margin:0">
+                <label class="wf-label">Estimated Cost (₹)</label>
+                <input class="wf-input" id="addl-work-cost" placeholder="e.g. 3500">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:12px">
+              <label class="wf-label">Notes for Customer</label>
+              <input class="wf-input" id="addl-work-notes" placeholder="Optional — explain the issue to the customer…">
+            </div>
+
+            <!-- WhatsApp send panel -->
+            <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px">
+              <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:8px;display:flex;align-items:center;gap:6px">
+                <span style="color:#25D366;font-size:16px">●</span> NOTIFY CUSTOMER VIA WHATSAPP
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-success" style="flex:1;justify-content:center" onclick="sendMechWA('text')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                  Send Text Message
+                </button>
+                <button class="btn btn-ghost" style="flex:1;justify-content:center;border-color:var(--success);color:var(--success)" onclick="sendMechWA('voice')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1 1.93c-3.94-.49-7-3.85-7-7.93H2c0 4.42 2.72 8.21 7 9.44V20h2v-4.07c4.28-1.23 7-5.02 7-9.43h-2c0 4.07-3.06 7.43-7 7.93z"/></svg>
+                  Send Voice Note
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="wa-panel" id="mech-wa-preview" style="display:none">
+              <div class="wa-header">📱 WhatsApp Preview · Will be sent to <span id="mech-wa-phone">+91 98765 43210</span></div>
+              <div class="wa-bubble" id="mech-wa-preview-text">
+                Hi <strong>Rajesh Kumar</strong>, your vehicle <strong>TN 09 AB 1234</strong> is being serviced.<br><br>
+                Our mechanic found an additional issue:<br>
+                🔧 <strong id="mech-wa-item">Clutch Plate Replacement</strong> — <strong id="mech-wa-cost">₹3,500</strong><br><br>
+                Please reply <strong>APPROVE</strong> or <strong>DECLINE</strong>.
+              </div>
+              <div class="wa-time">Tap Send to deliver via WhatsApp</div>
+              <div class="wa-actions">
+                <button class="btn btn-success btn-sm" onclick="confirmSendMechWA()">📤 Confirm & Send</button>
+                <button class="btn btn-ghost btn-sm" onclick="document.getElementById('mech-wa-preview').style.display='none'">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Footer -->
+        <div class="card">
+          <div class="card-title">✅ Update Job Status</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-success" onclick="openModal('modal-next-step')">✅ Mark Mechanical Complete</button>
+            <button class="btn btn-ghost" onclick="showToast('💾 Status saved','success')">💾 Save Progress</button>
+            <button class="btn btn-ghost" onclick="showToast('🖨 Job card sent to printer','')">🖨 Print Job Card</button>
+            <button class="btn btn-ghost" onclick="closeMechDetail()">← Back to Queue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN — Progress Tracker -->
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">📍 Job Progress</div>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-dot done"></div>
+              <div class="tl-title">Vehicle Entry</div>
+              <div class="tl-sub">09:15 AM · Gate Security</div>
+            </div>
+            <div class="tl-item"><div class="tl-dot done"></div>
+              <div class="tl-title">Job Card Created</div>
+              <div class="tl-sub">09:22 AM · CRM Team · ₹4,350 est.</div>
+            </div>
+            <div class="tl-item"><div class="tl-dot active" id="mech-tl-dot"></div>
+              <div class="tl-title" id="mech-tl-stage">Mechanical Work</div>
+              <div class="tl-sub" id="mech-tl-sub">Assigned to Ravi Kumar · Bay 1</div>
+            </div>
+            <div class="tl-item"><div class="tl-dot pending" id="mech-tl-addl"></div>
+              <div class="tl-title">Customer Approvals</div>
+              <div class="tl-sub" id="mech-tl-addl-sub">Pending — 1 item awaiting</div>
+            </div>
+            <div class="tl-item"><div class="tl-dot pending"></div>
+              <div class="tl-title">Body Shop / Water Wash</div>
+              <div class="tl-sub">Next step — TBD</div>
+            </div>
+            <div class="tl-item" style="border-left:none"><div class="tl-dot pending"></div>
+              <div class="tl-title">Vehicle Delivery</div>
+              <div class="tl-sub">Expected: Today 5:00 PM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">⏱ Time Tracker</div>
+          <div style="font-size:12px;line-height:2.4">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
+              <span style="color:var(--text3)">Time at gate</span><span class="mono" style="font-weight:600">09:15 AM</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
+              <span style="color:var(--text3)">Mech started</span><span class="mono" style="font-weight:600">09:35 AM</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px">
+              <span style="color:var(--text3)">Time in mech</span><span class="mono" style="font-weight:600;color:var(--warn)">1h 22m</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="color:var(--text3)">Promised delivery</span><span class="mono" style="font-weight:600;color:var(--blue)">5:00 PM</span>
+            </div>
+          </div>
+          <div style="margin-top:12px;background:var(--surface);border-radius:6px;padding:8px;text-align:center;font-size:11px;color:var(--text2)">
+            Time remaining: <strong style="color:var(--success)">7h 03m</strong> till delivery
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">📝 Supervisor Notes</div>
+          <textarea class="wf-input" style="resize:vertical;min-height:80px;font-size:12px" placeholder="Add internal notes for this job…"></textarea>
+          <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="showToast('📝 Notes saved','success')">Save Notes</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📷 Vehicle Photos</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div class="photo-slot filled" style="aspect-ratio:4/3;font-size:14px" onclick="showToast('🖼 Full photo opened','')">📷<span style="font-size:9px">Front View</span></div>
+            <div class="photo-slot filled" style="aspect-ratio:4/3;font-size:14px" onclick="showToast('🖼 Full photo opened','')">📷<span style="font-size:9px">Rear View</span></div>
+            <div class="photo-slot" style="aspect-ratio:4/3;font-size:14px" onclick="this.classList.add('filled');this.innerHTML='📷<span style=\'font-size:9px\'>New Photo</span>';showToast('📷 Photo captured','success')">+<span style="font-size:9px">Add</span></div>
+            <div class="photo-slot" style="aspect-ratio:4/3;font-size:14px" onclick="this.classList.add('filled');this.innerHTML='📷<span style=\'font-size:9px\'>New Photo</span>';showToast('📷 Photo captured','success')">+<span style="font-size:9px">Add</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ BODYSHOP ══════ -->
+<div class="screen-section" id="screen-body">
+  <div class="role-intro">
+    <div class="role-icon-big" style="background:var(--purple-bg)">🔨</div>
+    <div>
+      <div class="role-name c-body">Bodyshop Floor Supervisor</div>
+      <div class="role-desc">Manages body repair queue · Customer approvals · Routes to Water Wash</div>
+    </div>
+    <div class="role-badges" style="margin-left:auto">
+      <span class="tech-badge net-badge">.NET – Role-based MVC controller</span>
+      <span class="tech-badge spfx-badge">SPFx – Separate webpart tab</span>
+    </div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom:16px">
+    <div class="stat-card"><div class="stat-val c-body">4</div><div class="stat-lbl">In Queue</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--warn)">2</div><div class="stat-lbl">In Progress</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--danger)">1</div><div class="stat-lbl">Approval Pending</div></div>
+    <div class="stat-card"><div class="stat-val c-mech">3</div><div class="stat-lbl">Completed Today</div></div>
+  </div>
+
+  <div class="layout-sidebar">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Menu</div>
+        <div class="sidebar-item active"><span class="ico">🚗</span>Body Queue</div>
+        <div class="sidebar-item" onclick="openModal('modal-wa')"><span class="ico">➕</span>Add'l Work</div>
+        <div class="sidebar-item" onclick="showToast('✅ Completed list loaded','')"><span class="ico">✅</span>Completed</div>
+        <div class="sidebar-item" onclick="openModal('modal-edit-jc')"><span class="ico">✏️</span>Edit Job Card</div>
+      </div>
+    </div>
+    <div class="content-area">
+      <div class="sec-label">BODY SHOP QUEUE</div>
+
+      <div class="queue-card" style="border-left:3px solid var(--danger)">
+        <div class="queue-plate urgent">DL 05 AA 2233</div>
+        <div class="queue-info">
+          <div class="queue-name">Vikram N. · Toyota Innova</div>
+          <div class="queue-sub">Heavy Dent – Left Door · <span style="color:var(--danger)">Waiting 45 min</span></div>
+        </div>
+        <div class="queue-actions">
+          <button class="btn btn-primary btn-sm" onclick="openAssign('DL 05 AA 2233')">👤 Assign Tech</button>
+        </div>
+      </div>
+
+      <div class="queue-card" style="border-left:3px solid var(--purple)">
+        <div class="queue-plate">TN 09 AB 1234</div>
+        <div class="queue-info">
+          <div class="queue-name">Rajesh K. · Maruti Swift</div>
+          <div class="queue-sub"><span class="pill pill-body" style="margin-right:6px">Assigned → Kumar</span>FC Body Work</div>
+        </div>
+        <div class="queue-actions">
+          <button class="btn btn-success btn-sm" onclick="showToast('✅ Body work completed — routing to Water Wash','success');showTab('wash')">✓ Done → Wash</button>
+        </div>
+      </div>
+
+      <div class="sec-label" style="margin-top:14px">ADDITIONAL BODY WORK REQUEST</div>
+      <div class="card" style="border:1px solid var(--border);box-shadow:none;padding:14px">
+        <div class="form-row">
+          <div class="form-group"><label class="wf-label">Vehicle</label><input class="wf-input filled" value="DL 05 AA 2233" readonly></div>
+          <div class="form-group"><label class="wf-label">Work Item</label><input class="wf-input" placeholder="e.g. Bumper replacement" id="body-work-item"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="wf-label">Estimated Cost (₹)</label><input class="wf-input" placeholder="Enter amount" id="body-cost"></div>
+          <div class="form-group"><label class="wf-label">Send Via</label><select class="wf-input"><option>WhatsApp Text</option><option>WhatsApp Voice Note</option></select></div>
+        </div>
+        <button class="btn btn-warn" style="margin-top:4px;width:100%;justify-content:center" onclick="sendBodyWAApproval()">📱 Send for Customer Approval</button>
+      </div>
+
+      <div style="margin-top:14px">
+        <button class="btn btn-success" style="width:100%;justify-content:center;padding:12px" onclick="showToast('💧 Vehicle moved to Water Wash Queue','success');showTab('wash')">💧 Move Completed Vehicle → Water Wash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ WATER WASH ══════ -->
+<div class="screen-section" id="screen-wash">
+  <div class="role-intro">
+    <div class="role-icon-big" style="background:#ecfeff">💧</div>
+    <div>
+      <div class="role-name c-wash">Waterwash Floor Supervisor</div>
+      <div class="role-desc">Click any vehicle to open full detail · Start wash · Mark complete · View full service history</div>
+    </div>
+    <div class="role-badges" style="margin-left:auto">
+      <span class="tech-badge net-badge">.NET – BackgroundService timer</span>
+      <span class="tech-badge spfx-badge">SPFx – Azure Function timer trigger</span>
+    </div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div id="wash-list-view">
+    <div class="grid-4" style="margin-bottom:16px">
+      <div class="stat-card"><div class="stat-val c-wash">5</div><div class="stat-lbl">Waiting in Queue</div></div>
+      <div class="stat-card"><div class="stat-val c-jc">2</div><div class="stat-lbl">In Wash</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--danger)">2</div><div class="stat-lbl">Overdue</div></div>
+      <div class="stat-card"><div class="stat-val c-mech">6</div><div class="stat-lbl">Done Today</div></div>
+    </div>
+
+    <div class="alert alert-danger" style="margin-bottom:12px"><span class="alert-icon">🚨</span><div><strong>TN 09 AB 1234</strong> has been waiting for water wash for <strong>22 minutes</strong>. Alert sent to Floor Supervisor and Manager.</div></div>
+
+    <div class="card">
+      <div class="card-title">💧 Water Wash Queue — Click a row to open full detail</div>
+      <table class="wf-table">
+        <thead>
+          <tr><th>Vehicle No.</th><th>Customer</th><th>Vehicle</th><th>Previous Stages</th><th>Wait Time</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr class="job-row" onclick="openWashDetail('w1')" style="cursor:pointer;background:rgba(254,242,242,0.5)" title="Click for full details">
+            <td><span class="mono" style="color:var(--danger);font-weight:700">TN 09 AB 1234</span></td>
+            <td><div style="font-weight:600">Rajesh Kumar</div><div style="font-size:10px;color:var(--text3)">+91 98765 43210</div></td>
+            <td>Maruti Swift 2019<br><span style="font-size:10px;color:var(--text3)">White · Petrol</span></td>
+            <td style="font-size:11px"><span class="pill pill-done" style="margin-right:3px">Mech ✓</span></td>
+            <td><span class="pill pill-delay">⚠ 22 min — OVERDUE</span></td>
+            <td><span class="pill pill-pending">Waiting</span></td>
+            <td><button class="btn btn-primary btn-xs" onclick="event.stopPropagation();openWashDetail('w1')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openWashDetail('w2')" style="cursor:pointer" title="Click for full details">
+            <td><span class="mono" style="color:var(--blue);font-weight:700">KA 01 MX 5678</span></td>
+            <td><div style="font-weight:600">Priya Sharma</div><div style="font-size:10px;color:var(--text3)">+91 87654 32109</div></td>
+            <td>Honda City 2021<br><span style="font-size:10px;color:var(--text3)">Silver · Petrol</span></td>
+            <td style="font-size:11px"><span class="pill pill-done" style="margin-right:3px">Mech ✓</span></td>
+            <td style="color:var(--text3);font-size:11px">5 min</td>
+            <td><span class="pill pill-wash">In Wash</span></td>
+            <td><button class="btn btn-success btn-xs" onclick="event.stopPropagation();openWashDetail('w2')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openWashDetail('w3')" style="cursor:pointer;background:rgba(239,246,255,0.5)" title="Click for full details">
+            <td><span class="mono" style="color:var(--blue);font-weight:700">MH 02 XY 9012</span></td>
+            <td><div style="font-weight:600">Arun Pillai</div><div style="font-size:10px;color:var(--text3)">+91 76543 21098</div></td>
+            <td>Hyundai i20 2022<br><span style="font-size:10px;color:var(--text3)">Red · Diesel</span></td>
+            <td style="font-size:11px"><span class="pill pill-done" style="margin-right:3px">Mech ✓</span><span class="pill pill-done">Body ✓</span></td>
+            <td style="color:var(--text3);font-size:11px">3 min</td>
+            <td><span class="pill pill-pending">Waiting</span></td>
+            <td><button class="btn btn-primary btn-xs" onclick="event.stopPropagation();openWashDetail('w3')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openWashDetail('w4')" style="cursor:pointer" title="Click for full details">
+            <td><span class="mono" style="color:var(--success);font-weight:700">DL 05 AA 2233</span></td>
+            <td><div style="font-weight:600">Vikram N.</div><div style="font-size:10px;color:var(--text3)">+91 65432 10987</div></td>
+            <td>Toyota Innova 2020<br><span style="font-size:10px;color:var(--text3)">Grey · Diesel</span></td>
+            <td style="font-size:11px"><span class="pill pill-done" style="margin-right:3px">Mech ✓</span><span class="pill pill-done">Body ✓</span></td>
+            <td style="color:var(--success);font-size:11px">Done</td>
+            <td><span class="pill pill-done">✅ Washed</span></td>
+            <td><button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openWashDetail('w4')">View →</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DETAIL VIEW -->
+  <div id="wash-detail-view" style="display:none">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <button class="btn btn-ghost" onclick="closeWashDetail()">← Back to Queue</button>
+      <div style="flex:1">
+        <div style="font-size:18px;font-weight:700;color:var(--navy)" id="wash-detail-title">TN 09 AB 1234 — Rajesh Kumar</div>
+        <div style="font-size:12px;color:var(--text2)" id="wash-detail-sub">Job Card: JC-2025-0042 · Maruti Swift 2019</div>
+      </div>
+      <span id="wash-detail-status" class="pill pill-pending">Waiting</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start">
+
+      <!-- LEFT -->
+      <div>
+        <!-- Vehicle & Customer -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">🚗 Vehicle & Customer Details</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+            <div style="padding:12px;border-right:1px solid var(--border)">
+              <div class="sec-label" style="border:none;padding-bottom:6px;margin-bottom:10px">CUSTOMER</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px" id="wash-cust-avatar">RK</div>
+                <div>
+                  <div style="font-weight:700;font-size:14px" id="wash-cust-name">Rajesh Kumar</div>
+                  <div style="font-size:11px;color:var(--text3)" id="wash-cust-phone">+91 98765 43210</div>
+                </div>
+              </div>
+              <div style="font-size:12px;line-height:2.2">
+                <div><span style="color:var(--text3);width:100px;display:inline-block">Job Card:</span> <strong class="mono" id="wash-jc-no">JC-2025-0042</strong></div>
+                <div><span style="color:var(--text3);width:100px;display:inline-block">Entered Gate:</span> <span>09:15 AM</span></div>
+                <div><span style="color:var(--text3);width:100px;display:inline-block">Est. Delivery:</span> <strong id="wash-delivery">Today 5:00 PM</strong></div>
+              </div>
+            </div>
+            <div style="padding:12px">
+              <div class="sec-label" style="border:none;padding-bottom:6px;margin-bottom:10px">VEHICLE</div>
+              <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:var(--navy);letter-spacing:1px;margin-bottom:8px" id="wash-plate-big">TN 09 AB 1234</div>
+              <div style="font-size:12px;line-height:2.2">
+                <div><span style="color:var(--text3);width:80px;display:inline-block">Model:</span> <strong id="wash-vehicle">Maruti Swift 2019</strong></div>
+                <div><span style="color:var(--text3);width:80px;display:inline-block">Colour:</span> <span id="wash-colour">White</span></div>
+                <div><span style="color:var(--text3);width:80px;display:inline-block">Fuel:</span> <span>Petrol</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Services Done -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">✅ Services Completed (from Job Card)</div>
+          <table class="wf-table">
+            <thead><tr><th>Service Item</th><th>Done By</th><th>Stage</th><th>Status</th></tr></thead>
+            <tbody id="wash-items-body">
+              <!-- populated by JS -->
+            </tbody>
+          </table>
+          <div style="display:flex;justify-content:flex-end;padding-top:10px;border-top:2px solid var(--border);margin-top:4px">
+            <span style="color:var(--text2);margin-right:12px;font-size:12px">Final Bill:</span>
+            <span id="wash-bill-total" style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--blue)">₹4,350</span>
+          </div>
+        </div>
+
+        <!-- Wash Action -->
+        <div class="card">
+          <div class="card-title">🚿 Wash Action</div>
+          <div id="wash-action-start" style="text-align:center;padding:20px 0">
+            <div style="font-size:36px;margin-bottom:10px">💧</div>
+            <div style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px" id="wash-action-title">Ready to Start Wash</div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:16px" id="wash-action-sub">Vehicle has been waiting 22 minutes — overdue</div>
+            <button class="btn btn-primary" style="padding:12px 32px;font-size:14px" id="wash-start-btn" onclick="doStartWash()">🚿 Start Water Wash</button>
+          </div>
+          <div id="wash-action-complete" style="display:none;text-align:center;padding:20px 0">
+            <div style="font-size:36px;margin-bottom:10px">✅</div>
+            <div style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px">Wash In Progress</div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:4px">Started: <span id="wash-started-time">—</span></div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:16px">Please mark complete once washing is done</div>
+            <button class="btn btn-success" style="padding:12px 32px;font-size:14px" onclick="doCompleteWash()">✅ Mark Wash Complete</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT — Progress -->
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">📍 Full Job Progress</div>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-dot done"></div>
+              <div class="tl-title">Vehicle Entry</div><div class="tl-sub">09:15 AM · Gate</div></div>
+            <div class="tl-item"><div class="tl-dot done"></div>
+              <div class="tl-title">Job Card Created</div><div class="tl-sub">09:22 AM · CRM</div></div>
+            <div class="tl-item"><div class="tl-dot done"></div>
+              <div class="tl-title">Mechanical Complete</div><div class="tl-sub" id="wash-tl-mech">10:45 AM · Ravi Kumar</div></div>
+            <div class="tl-item"><div class="tl-dot" id="wash-tl-body-dot" style="background:var(--border2)"></div>
+              <div class="tl-title" id="wash-tl-body-title">Body Shop</div>
+              <div class="tl-sub" id="wash-tl-body-sub">Not Required</div></div>
+            <div class="tl-item"><div class="tl-dot active" id="wash-tl-dot"></div>
+              <div class="tl-title">Water Wash</div>
+              <div class="tl-sub" id="wash-tl-sub">Waiting — 22 min (Overdue)</div></div>
+            <div class="tl-item" style="border-left:none"><div class="tl-dot pending"></div>
+              <div class="tl-title">Delivery</div>
+              <div class="tl-sub">Expected: 5:00 PM</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">⏱ Time Tracker</div>
+          <div style="font-size:12px;line-height:2.4">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:5px">
+              <span style="color:var(--text3)">Total time in workshop</span><span class="mono" style="font-weight:600;color:var(--warn)">1h 47m</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:5px">
+              <span style="color:var(--text3)">Waiting for wash</span><span class="mono" style="font-weight:600;color:var(--danger)">22 min ⚠</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="color:var(--text3)">Delivery in</span><span class="mono" style="font-weight:600;color:var(--blue)">7h 13m</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📷 Vehicle Photos</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div class="photo-slot filled" style="aspect-ratio:4/3;font-size:14px" onclick="showToast('🖼 Viewing photo','')">📷<span style="font-size:9px">Front</span></div>
+            <div class="photo-slot filled" style="aspect-ratio:4/3;font-size:14px" onclick="showToast('🖼 Viewing photo','')">📷<span style="font-size:9px">Rear</span></div>
+            <div class="photo-slot" style="aspect-ratio:4/3;font-size:14px" onclick="this.classList.add('filled');this.innerHTML='📷<span style=\'font-size:9px\'>After Wash</span>';showToast('📷 After-wash photo captured','success')">+<span style="font-size:9px">After Wash</span></div>
+            <div class="photo-slot" style="aspect-ratio:4/3;font-size:14px">+<span style="font-size:9px">Add</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MANAGER ══════ -->
+<div class="screen-section" id="screen-manager">
+  <div class="role-intro">
+    <div class="role-icon-big" style="background:#fff7ed">📊</div>
+    <div>
+      <div class="role-name c-mgr">Manager</div>
+      <div class="role-desc">Live operations dashboard · Click any vehicle row for full detail · Edit job cards · Monitor all queues</div>
+    </div>
+    <div class="role-badges" style="margin-left:auto">
+      <span class="tech-badge net-badge">.NET – Admin MVC + SignalR</span>
+      <span class="tech-badge spfx-badge">SPFx – Dashboard + Azure Functions</span>
+    </div>
+  </div>
+
+  <!-- MANAGER LIST / DASHBOARD VIEW -->
+  <div id="mgr-list-view">
+    <div class="alert alert-danger" style="margin-bottom:8px"><span class="alert-icon">🚨</span><div><strong>TN 22 CK 9087</strong> — Job card not created after 13 minutes. <button class="btn btn-ghost btn-xs" style="margin-left:8px" onclick="showTab('jobcard')">Assign Team →</button></div></div>
+    <div class="alert alert-warn" style="margin-bottom:8px"><span class="alert-icon">💧</span><div><strong>TN 09 AB 1234</strong> — Waiting for water wash 22 minutes. <button class="btn btn-ghost btn-xs" style="margin-left:8px" onclick="showTab('wash')">View Queue →</button></div></div>
+    <div class="alert alert-success" style="margin-bottom:16px"><span class="alert-icon">✅</span><strong>KA 01 MX 5678</strong> — Job completed. Ready for customer delivery.</div>
+
+    <div class="grid-4" style="margin-bottom:16px">
+      <div class="stat-card"><div class="stat-val" style="color:var(--text)">23</div><div class="stat-lbl">Total Today</div><div class="stat-bar"><div class="stat-fill" style="width:100%;background:var(--blue)"></div></div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--success)">9</div><div class="stat-lbl">Completed</div><div class="stat-bar"><div class="stat-fill" style="width:39%;background:var(--success)"></div></div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--warn)">2</div><div class="stat-lbl">JC Pending</div><div class="stat-bar"><div class="stat-fill" style="width:9%;background:var(--warn)"></div></div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--danger)">3</div><div class="stat-lbl">Delayed</div><div class="stat-bar"><div class="stat-fill" style="width:13%;background:var(--danger)"></div></div></div>
+    </div>
+
+    <!-- Pipeline -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">Live Pipeline Overview — Click a stage to view that queue</div>
+      <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px">
+        <div style="min-width:130px;border:1px solid var(--warn-border);border-radius:10px;padding:14px;background:var(--warn-bg);cursor:pointer" onclick="showTab('gate')">
+          <div style="font-size:10px;font-weight:700;color:var(--warn);margin-bottom:6px">GATE / JC PENDING</div>
+          <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--warn)">2</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px">⏱ Awaiting job card</div>
+        </div>
+        <div style="display:flex;align-items:center;color:var(--text3)">→</div>
+        <div style="min-width:130px;border:1px solid var(--blue-mid);border-radius:10px;padding:14px;background:var(--blue-pale);cursor:pointer" onclick="showTab('mech')">
+          <div style="font-size:10px;font-weight:700;color:var(--blue);margin-bottom:6px">MECHANICAL</div>
+          <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--blue)">8</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px">3 active · 5 waiting</div>
+        </div>
+        <div style="display:flex;align-items:center;color:var(--text3)">→</div>
+        <div style="min-width:130px;border:1px solid #ddd6fe;border-radius:10px;padding:14px;background:var(--purple-bg);cursor:pointer" onclick="showTab('body')">
+          <div style="font-size:10px;font-weight:700;color:var(--purple);margin-bottom:6px">BODY SHOP</div>
+          <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--purple)">4</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px">2 active · 2 waiting</div>
+        </div>
+        <div style="display:flex;align-items:center;color:var(--text3)">→</div>
+        <div style="min-width:130px;border:1px solid #a5f3fc;border-radius:10px;padding:14px;background:#ecfeff;cursor:pointer" onclick="showTab('wash')">
+          <div style="font-size:10px;font-weight:700;color:var(--cyan);margin-bottom:6px">WATER WASH</div>
+          <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--cyan)">5</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px">2 washing · 3 queue</div>
+        </div>
+        <div style="display:flex;align-items:center;color:var(--text3)">→</div>
+        <div style="min-width:130px;border:1px solid var(--success-border);border-radius:10px;padding:14px;background:var(--success-bg)">
+          <div style="font-size:10px;font-weight:700;color:var(--success);margin-bottom:6px">COMPLETED</div>
+          <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--success)">9</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px">Ready for delivery</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">All Vehicles — Click a row to open full detail</div>
+      <table class="wf-table">
+        <thead><tr><th>Vehicle</th><th>Customer</th><th>Job Card</th><th>Services</th><th>Stage</th><th>Mechanic/Bay</th><th>Est. Delivery</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr class="job-row" onclick="openMgrDetail('m1')" style="cursor:pointer" title="Click to open full detail">
+            <td><span class="mono" style="color:var(--danger);font-weight:700">TN 22 CK 9087</span></td>
+            <td><div style="font-weight:600">Mohan Raj</div><div style="font-size:10px;color:var(--text3)">+91 91234 56789</div></td>
+            <td><span class="pill pill-delay">Pending</span></td>
+            <td style="font-size:11px">Oil, Brakes, AC</td>
+            <td><span class="pill pill-delay">⚠ No Job Card</span></td>
+            <td>—</td>
+            <td class="mono" style="font-size:11px">5:00 PM</td>
+            <td><button class="btn btn-danger btn-xs" onclick="event.stopPropagation();openMgrDetail('m1')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openMgrDetail('m2')" style="cursor:pointer;background:rgba(239,246,255,0.5)" title="Click to open full detail">
+            <td><span class="mono" style="color:var(--blue);font-weight:700">TN 09 AB 1234</span></td>
+            <td><div style="font-weight:600">Rajesh Kumar</div><div style="font-size:10px;color:var(--text3)">+91 98765 43210</div></td>
+            <td class="mono" style="font-size:11px">JC-2025-0042</td>
+            <td style="font-size:11px">Oil, Filter, Brakes</td>
+            <td><span class="pill pill-pending">Wash Queue ⚠</span></td>
+            <td style="font-size:11px">Ravi / Bay 1</td>
+            <td class="mono" style="font-size:11px">5:00 PM</td>
+            <td><button class="btn btn-warn btn-xs" onclick="event.stopPropagation();openMgrDetail('m2')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openMgrDetail('m3')" style="cursor:pointer" title="Click to open full detail">
+            <td><span class="mono" style="color:var(--blue);font-weight:700">KA 01 MN 3344</span></td>
+            <td><div style="font-weight:600">Anita Nair</div><div style="font-size:10px;color:var(--text3)">+91 87654 32109</div></td>
+            <td class="mono" style="font-size:11px">JC-2025-0041</td>
+            <td style="font-size:11px">Brakes, Tyre</td>
+            <td><span class="pill pill-active">Mechanical</span></td>
+            <td style="font-size:11px">Suresh / Bay 2</td>
+            <td class="mono" style="font-size:11px">3:00 PM</td>
+            <td><button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openMgrDetail('m3')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openMgrDetail('m4')" style="cursor:pointer;background:rgba(239,246,255,0.5)" title="Click to open full detail">
+            <td><span class="mono" style="color:var(--blue);font-weight:700">DL 05 AA 2233</span></td>
+            <td><div style="font-weight:600">Vikram N.</div><div style="font-size:10px;color:var(--text3)">+91 76543 21098</div></td>
+            <td class="mono" style="font-size:11px">JC-2025-0039</td>
+            <td style="font-size:11px">Body, Dent</td>
+            <td><span class="pill pill-body">Body Shop</span></td>
+            <td style="font-size:11px">Kumar / Shop B</td>
+            <td class="mono" style="font-size:11px">Tomorrow</td>
+            <td><button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openMgrDetail('m4')">Open →</button></td>
+          </tr>
+          <tr class="job-row" onclick="openMgrDetail('m5')" style="cursor:pointer" title="Click to open full detail">
+            <td><span class="mono" style="color:var(--success);font-weight:700">MH 12 AB 7654</span></td>
+            <td><div style="font-weight:600">Rahul M.</div><div style="font-size:10px;color:var(--text3)">+91 65432 10987</div></td>
+            <td class="mono" style="font-size:11px">JC-2025-0040</td>
+            <td style="font-size:11px">Full Service</td>
+            <td><span class="pill pill-done">✅ Completed</span></td>
+            <td style="font-size:11px;color:var(--success)">Manoj / —</td>
+            <td class="mono" style="font-size:11px;color:var(--success)">11 AM ✓</td>
+            <td><button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openMgrDetail('m5')">Open →</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MANAGER DETAIL VIEW -->
+  <div id="mgr-detail-view" style="display:none">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <button class="btn btn-ghost" onclick="closeMgrDetail()">← Back to Dashboard</button>
+      <div style="flex:1">
+        <div style="font-size:18px;font-weight:700;color:var(--navy)" id="mgr-detail-title">TN 09 AB 1234 — Rajesh Kumar</div>
+        <div style="font-size:12px;color:var(--text2)" id="mgr-detail-sub">Job Card: JC-2025-0042 · Maruti Swift 2019</div>
+      </div>
+      <span id="mgr-detail-status" class="pill pill-pending">Wash Queue</span>
+      <button class="btn btn-ghost btn-sm" onclick="showToast('🖨 Printing job card…','')">🖨 Print</button>
+      <button class="btn btn-blue-outline btn-sm" onclick="openModal('modal-edit-jc')">✏️ Edit Job Card</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start">
+
+      <!-- LEFT -->
+      <div>
+        <!-- Vehicle + Customer info -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">🚗 Vehicle & Customer Details</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+            <div style="padding:12px;border-right:1px solid var(--border)">
+              <div class="sec-label" style="border:none;padding-bottom:6px;margin-bottom:10px">CUSTOMER</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                <div style="width:40px;height:40px;border-radius:50%;background:#ea580c;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px" id="mgr-cust-avatar">RK</div>
+                <div>
+                  <div style="font-weight:700;font-size:14px" id="mgr-cust-name">Rajesh Kumar</div>
+                  <div style="font-size:11px;color:var(--text3)" id="mgr-cust-phone">+91 98765 43210</div>
+                </div>
+              </div>
+              <div style="font-size:12px;line-height:2.2">
+                <div><span style="color:var(--text3);width:110px;display:inline-block">Job Card:</span> <strong class="mono" id="mgr-jc-no">JC-2025-0042</strong></div>
+                <div><span style="color:var(--text3);width:110px;display:inline-block">Entry Time:</span> 09:15 AM</div>
+                <div><span style="color:var(--text3);width:110px;display:inline-block">Est. Delivery:</span> <strong id="mgr-delivery">Today 5:00 PM</strong></div>
+                <div><span style="color:var(--text3);width:110px;display:inline-block">Prev. Service:</span> 22 Mar 2024</div>
+              </div>
+            </div>
+            <div style="padding:12px">
+              <div class="sec-label" style="border:none;padding-bottom:6px;margin-bottom:10px">VEHICLE</div>
+              <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:var(--navy);letter-spacing:1px;margin-bottom:8px" id="mgr-plate-big">TN 09 AB 1234</div>
+              <div style="font-size:12px;line-height:2.2">
+                <div><span style="color:var(--text3);width:90px;display:inline-block">Make/Model:</span> <strong id="mgr-vehicle">Maruti Swift 2019</strong></div>
+                <div><span style="color:var(--text3);width:90px;display:inline-block">Colour:</span> White</div>
+                <div><span style="color:var(--text3);width:90px;display:inline-block">Mechanic:</span> Ravi Kumar · Bay 1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Job Items (editable by manager) -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">📋 Job Card Items
+            <button class="btn btn-blue-outline btn-xs" style="margin-left:auto" onclick="openModal('modal-edit-jc')">✏️ Edit Items</button>
+          </div>
+          <table class="wf-table">
+            <thead><tr><th>#</th><th>Service Item</th><th>Price</th><th>Qty</th><th>Status</th></tr></thead>
+            <tbody id="mgr-items-body">
+              <!-- populated by JS -->
+            </tbody>
+          </table>
+          <div style="display:flex;justify-content:flex-end;padding-top:10px;border-top:2px solid var(--border);margin-top:4px">
+            <span style="color:var(--text2);margin-right:12px;font-size:12px">Total:</span>
+            <span id="mgr-total" style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--blue)">₹4,350</span>
+          </div>
+        </div>
+
+        <!-- Additional work / alerts for manager -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">⚠️ Pending Actions & Alerts</div>
+          <div id="mgr-no-alerts" style="font-size:12px;color:var(--text3);padding:8px 0">No pending actions for this vehicle.</div>
+          <div id="mgr-addl-alert" style="display:none">
+            <div class="alert alert-warn"><span class="alert-icon">⚠️</span><div>Additional work pending customer approval: <strong id="mgr-addl-name">Clutch Plate Replacement</strong> — <strong id="mgr-addl-cost">₹3,500</strong><br>
+              <div style="display:flex;gap:6px;margin-top:8px">
+                <button class="btn btn-success btn-xs" onclick="showToast('✅ Manager approved additional work','success')">Override Approve</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('📱 Resending WhatsApp to customer','')">Resend WhatsApp</button>
+              </div>
+            </div></div>
+          </div>
+          <div id="mgr-delay-alert" style="display:none">
+            <div class="alert alert-danger"><span class="alert-icon">🚨</span><div><strong>Delivery SLA breach risk</strong> — Vehicle expected at 5 PM but is still in wash queue.<br>
+              <button class="btn btn-ghost btn-xs" style="margin-top:6px" onclick="showTab('wash')">View Wash Queue →</button>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- Manager Notes -->
+        <div class="card">
+          <div class="card-title">📝 Manager Notes & Actions</div>
+          <textarea class="wf-input" style="resize:vertical;min-height:70px;font-size:12px" placeholder="Add manager observations or escalation notes…"></textarea>
+          <div class="btn-group">
+            <button class="btn btn-ghost btn-sm" onclick="showToast('💾 Notes saved','success')">💾 Save Notes</button>
+            <button class="btn btn-ghost btn-sm" onclick="showToast('🔔 Escalation alert sent to MD','warn')">🔔 Escalate to MD</button>
+            <button class="btn btn-blue-outline btn-sm" onclick="openModal('modal-edit-jc')">✏️ Edit Job Card</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT — Full Progress -->
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">📍 Full Job Journey</div>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-dot done"></div>
+              <div class="tl-title">Vehicle Entry</div><div class="tl-sub">09:15 AM · Gate</div></div>
+            <div class="tl-item"><div class="tl-dot done"></div>
+              <div class="tl-title">Job Card Created</div><div class="tl-sub">09:22 AM · ₹4,350 est.</div></div>
+            <div class="tl-item"><div class="tl-dot done" id="mgr-tl-mech-dot"></div>
+              <div class="tl-title" id="mgr-tl-mech">Mechanical Done</div>
+              <div class="tl-sub" id="mgr-tl-mech-sub">10:45 AM · Ravi Kumar</div></div>
+            <div class="tl-item"><div class="tl-dot" id="mgr-tl-body-dot" style="background:var(--border2)"></div>
+              <div class="tl-title" id="mgr-tl-body">Body Shop</div>
+              <div class="tl-sub" id="mgr-tl-body-sub">Not Required</div></div>
+            <div class="tl-item"><div class="tl-dot active" id="mgr-tl-wash-dot"></div>
+              <div class="tl-title">Water Wash</div>
+              <div class="tl-sub" id="mgr-tl-wash-sub">⚠ Waiting 22 min — Overdue</div></div>
+            <div class="tl-item" style="border-left:none"><div class="tl-dot pending"></div>
+              <div class="tl-title">Vehicle Delivery</div>
+              <div class="tl-sub">Expected: 5:00 PM</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">⏱ SLA & Time Tracking</div>
+          <div style="font-size:12px;line-height:2.4">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:5px">
+              <span style="color:var(--text3)">Total in workshop</span><span class="mono" style="font-weight:600;color:var(--warn)">2h 08m</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:5px">
+              <span style="color:var(--text3)">Promised delivery</span><span class="mono" style="font-weight:600;color:var(--blue)">5:00 PM</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:5px">
+              <span style="color:var(--text3)">Time remaining</span><span class="mono" style="font-weight:600;color:var(--success)">6h 52m</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="color:var(--text3)">SLA Status</span><span class="pill pill-active" style="font-size:9px">On Track</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📷 Photos on File</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div class="photo-slot filled" style="aspect-ratio:4/3;font-size:14px" onclick="showToast('🖼 Viewing photo','')">📷<span style="font-size:9px">Front</span></div>
+            <div class="photo-slot filled" style="aspect-ratio:4/3;font-size:14px" onclick="showToast('🖼 Viewing photo','')">📷<span style="font-size:9px">Rear</span></div>
+            <div class="photo-slot" style="aspect-ratio:4/3;font-size:14px">+<span style="font-size:9px">Add</span></div>
+            <div class="photo-slot" style="aspect-ratio:4/3;font-size:14px">+<span style="font-size:9px">Add</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MD DASHBOARD ══════ -->
+<div class="screen-section" id="screen-md">
+  <div class="role-intro">
+    <div class="role-icon-big" style="background:#fdf2f8">👔</div>
+    <div>
+      <div class="role-name c-md">Managing Director (MD)</div>
+      <div class="role-desc">Full operational visibility · Analytics · All metrics · No restrictions</div>
+    </div>
+    <div class="role-badges" style="margin-left:auto">
+      <select class="wf-input" style="width:130px;font-size:11px;padding:5px 10px" onchange="showToast('📊 Dashboard updated for: '+this.value,'')">
+        <option>Today</option><option>This Week</option><option>This Month</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom:16px" id="md-stats">
+    <div class="stat-card" style="border-top:3px solid var(--blue)">
+      <div class="stat-val" style="color:var(--navy)">23</div>
+      <div class="stat-lbl">Total Vehicles Today</div>
+      <div style="font-size:11px;color:var(--success);margin-top:6px">↑ +3 vs yesterday</div>
+    </div>
+    <div class="stat-card" style="border-top:3px solid var(--success)">
+      <div class="stat-val" style="color:var(--success)">9</div>
+      <div class="stat-lbl">Completed</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:6px">53% completion rate</div>
+    </div>
+    <div class="stat-card" style="border-top:3px solid #db2777">
+      <div class="stat-val" style="color:#db2777;font-size:22px">₹1.4L</div>
+      <div class="stat-lbl">Revenue Today</div>
+      <div style="font-size:11px;color:var(--success);margin-top:6px">↑ +12% vs avg</div>
+    </div>
+    <div class="stat-card" style="border-top:3px solid var(--danger)">
+      <div class="stat-val" style="color:var(--danger)">3</div>
+      <div class="stat-lbl">Delayed Jobs</div>
+      <div style="font-size:11px;color:var(--success);margin-top:6px">↓ -1 vs yesterday</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Daily Throughput — Last 7 Days</div>
+      <div style="height:80px" class="bar-chart">
+        <div class="bar-group"><div class="bar" style="height:45px;background:var(--blue-mid)"></div><div class="bar-lbl">Mon</div></div>
+        <div class="bar-group"><div class="bar" style="height:60px;background:var(--blue-mid)"></div><div class="bar-lbl">Tue</div></div>
+        <div class="bar-group"><div class="bar" style="height:35px;background:var(--blue-mid)"></div><div class="bar-lbl">Wed</div></div>
+        <div class="bar-group"><div class="bar" style="height:70px;background:var(--blue-mid)"></div><div class="bar-lbl">Thu</div></div>
+        <div class="bar-group"><div class="bar" style="height:55px;background:var(--blue-mid)"></div><div class="bar-lbl">Fri</div></div>
+        <div class="bar-group"><div class="bar" style="height:65px;background:var(--blue-mid)"></div><div class="bar-lbl">Sat</div></div>
+        <div class="bar-group"><div class="bar" style="height:76px;background:var(--blue)"></div><div class="bar-lbl" style="color:var(--blue);font-weight:700">Today</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Status Mix</div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="donut-wrap"></div>
+        <div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--success)"></div>Completed (9)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Mechanical (8)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>Body Shop (4)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div>Water Wash (5)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--warn)"></div>JC Pending (2)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--danger)"></div>Delayed (3)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:16px">
+    <div class="card">
+      <div class="card-title">Department Performance</div>
+      <table class="wf-table">
+        <thead><tr><th>Department</th><th>Active</th><th>Queue</th><th>Done</th><th>Avg Time</th></tr></thead>
+        <tbody>
+          <tr><td><span class="c-mech">🔧 Mechanical</span></td><td class="mono">3</td><td class="mono">8</td><td class="mono">7</td><td class="mono">3.5h</td></tr>
+          <tr><td><span class="c-body">🔨 Body Shop</span></td><td class="mono">2</td><td class="mono">4</td><td class="mono">3</td><td class="mono">5.2h</td></tr>
+          <tr><td><span class="c-wash">💧 Water Wash</span></td><td class="mono">2</td><td class="mono">5</td><td class="mono">9</td><td class="mono">0.5h</td></tr>
+          <tr><td><span class="c-jc">📋 Job Card</span></td><td class="mono">—</td><td class="mono">2</td><td class="mono">23</td><td class="mono">8 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Revenue Breakdown</div>
+      <div class="bill-row"><span class="bill-name">🔧 Mechanical</span><span class="bill-price c-mech">₹68,400</span></div>
+      <div class="bill-row"><span class="bill-name">🔨 Body Shop</span><span class="bill-price c-body">₹32,100</span></div>
+      <div class="bill-row"><span class="bill-name">💧 Water Wash</span><span class="bill-price c-wash">₹5,400</span></div>
+      <div class="bill-row"><span class="bill-name">🔩 Parts & Materials</span><span class="bill-price" style="color:var(--warn)">₹14,200</span></div>
+      <div class="bill-total"><span style="color:var(--text2)">Today's Total</span><span style="font-size:20px;color:var(--blue)">₹1,20,100</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">Quick Reports & Exports</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="showToast('📥 Generating daily report…','')">📅 Daily Report</button>
+      <button class="btn btn-ghost" onclick="showToast('📆 Weekly summary loading…','')">📆 Weekly Summary</button>
+      <button class="btn btn-ghost" onclick="showToast('💰 Revenue report loading…','')">💰 Revenue Report</button>
+      <button class="btn btn-ghost" onclick="showToast('⏰ SLA report loading…','')">⏰ SLA Compliance</button>
+      <button class="btn btn-ghost" onclick="showToast('📊 Exporting to Excel…','success')">📤 Export to Excel</button>
+      <button class="btn btn-blue-outline" onclick="showTab('manager')">→ Operations View</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ .NET VS SPFX ══════ -->
+<div class="screen-section" id="screen-compare">
+  <div class="page-title">Technology Comparison: .NET vs SPFx</div>
+  <div class="page-sub">Detailed evaluation to choose the right framework for VSMS</div>
+
+  <div class="card">
+    <div class="card-title">Head-to-Head Feature Comparison</div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:22%">Criteria</th>
+          <th style="width:39%">⬛ ASP.NET Core / Blazor (.NET 8)</th>
+          <th style="width:39%">🔷 SharePoint SPFx (React + M365)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Hosting</strong></td><td>Self-hosted / Azure App Service / IIS</td><td>SharePoint Online (M365 tenant)</td></tr>
+        <tr><td><strong>Auth / Identity</strong></td><td>ASP.NET Identity, Azure AD, JWT</td><td>Azure AD — built-in SSO via M365</td></tr>
+        <tr><td><strong>Role-Based Access</strong></td><td><span class="check">✓</span> Full custom RBAC via middleware</td><td><span class="partial">~</span> SharePoint Groups + Azure AD roles</td></tr>
+        <tr><td><strong>Real-time Notifications</strong></td><td><span class="check">✓</span> SignalR (native, robust)</td><td><span class="partial">~</span> Azure SignalR / Graph webhooks</td></tr>
+        <tr><td><strong>WhatsApp Integration</strong></td><td><span class="check">✓</span> Direct REST call from .NET backend</td><td><span class="check">✓</span> Via Azure Function / Logic App</td></tr>
+        <tr><td><strong>Mobile (Gate Security)</strong></td><td><span class="check">✓</span> Responsive Razor + Blazor PWA</td><td><span class="partial">~</span> Limited mobile support in SharePoint</td></tr>
+        <tr><td><strong>Database</strong></td><td><span class="check">✓</span> SQL Server + EF Core — full control</td><td><span class="partial">~</span> SharePoint Lists or Azure SQL via API</td></tr>
+        <tr><td><strong>Photo Upload</strong></td><td><span class="check">✓</span> Azure Blob / direct file upload</td><td><span class="check">✓</span> SharePoint Document Libraries</td></tr>
+        <tr><td><strong>Digital Signature</strong></td><td><span class="check">✓</span> Canvas API / JS signature pad</td><td><span class="check">✓</span> Same React canvas component in SPFx</td></tr>
+        <tr><td><strong>Background Jobs (Timers)</strong></td><td><span class="check">✓</span> .NET BackgroundService / Hangfire</td><td><span class="partial">~</span> Azure Functions timer triggers</td></tr>
+        <tr><td><strong>Print Job Card (PDF)</strong></td><td><span class="check">✓</span> Server-side PDF (QuestPDF / iText)</td><td><span class="partial">~</span> Browser print or Azure Function PDF</td></tr>
+        <tr><td><strong>Offline Support</strong></td><td><span class="check">✓</span> Blazor WASM offline PWA</td><td><span class="cross">✗</span> No offline support in SharePoint</td></tr>
+        <tr><td><strong>Dashboard / Analytics</strong></td><td><span class="check">✓</span> Custom charts (Chart.js, Telerik)</td><td><span class="check">✓</span> Power BI embedded or React charts</td></tr>
+        <tr><td><strong>Deployment</strong></td><td><span class="partial">~</span> CI/CD pipeline required</td><td><span class="check">✓</span> Simple — deploy to App Catalog</td></tr>
+        <tr><td><strong>Infra Cost</strong></td><td><span class="partial">~</span> Azure App Service + SQL DB cost</td><td><span class="check">✓</span> Included in M365 license</td></tr>
+        <tr><td><strong>Scalability</strong></td><td><span class="check">✓ High</span> — full control of architecture</td><td><span class="partial">~ Medium</span> — bound by M365 limits</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2" style="margin-top:16px">
+    <div class="card" style="border-top:3px solid #4338ca">
+      <div class="card-title" style="color:#4338ca">⬛ Choose .NET if…</div>
+      <div style="line-height:1.9;font-size:12px">
+        ✓ You need a standalone, scalable product with full control<br>
+        ✓ Gate security needs lightweight mobile PWA or native app<br>
+        ✓ You want real-time push notifications via SignalR<br>
+        ✓ No existing Microsoft 365 infrastructure<br>
+        ✓ Full control over DB schema, APIs, and business logic<br>
+        ✓ Long-term product with multi-tenant scaling potential
+      </div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--cyan)">
+      <div class="card-title" style="color:var(--cyan)">🔷 Choose SPFx if…</div>
+      <div style="line-height:1.9;font-size:12px">
+        ✓ Organisation already uses Microsoft 365 / SharePoint<br>
+        ✓ You want SSO and AD auth without extra setup<br>
+        ✓ IT prefers to avoid separate server infrastructure<br>
+        ✓ Power Automate can handle workflow automation<br>
+        ✓ Power BI is already used for operational reporting<br>
+        ✓ Internal tool, not a public or customer-facing product
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info" style="margin-top:12px">
+    <span class="alert-icon">💡</span>
+    <div><strong>Recommendation:</strong> For a dedicated vehicle service center requiring mobile gate access, real-time notifications, WhatsApp integration, and future scalability — <strong>ASP.NET Core (.NET 8) + REST API + Blazor/React</strong> is the stronger choice. SPFx is better if the service center is part of a larger enterprise already standardized on Microsoft 365.</div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ── JOB DATA ──
+const JOBS = {
+  j1: { plate:'TN 09 AB 1234', custName:'Rajesh Kumar', custPhone:'+91 98765 43210', custAvatar:'RK',
+        vehicle:'Maruti Swift 2019', colour:'White', fuel:'Petrol', jcNo:'JC-2025-0042',
+        entryTime:'09:15 AM', delivery:'Today 5:00 PM', prevService:'22 Mar 2024 – Oil Change',
+        mechanic:'Unassigned', bay:'—', status:'In Queue', pillClass:'pill-pending',
+        items:[ {n:'Engine Oil Change (5W-30)',c:'Mechanical',p:1500,s:'Pending'},
+                {n:'Brake Pad Replacement',c:'Mechanical',p:2500,s:'Pending'},
+                {n:'Air Filter Cleaning',c:'Mechanical',p:350,s:'Pending'} ],
+        addlWork:null },
+  j2: { plate:'KA 01 MX 5678', custName:'Priya Sharma', custPhone:'+91 87654 32109', custAvatar:'PS',
+        vehicle:'Honda City 2021', colour:'Silver', fuel:'Petrol', jcNo:'JC-2025-0041',
+        entryTime:'09:10 AM', delivery:'Today 3:00 PM', prevService:'10 Jan 2024 – Filter Change',
+        mechanic:'Ravi Kumar', bay:'Bay 1', status:'Approval Pending', pillClass:'pill-pending',
+        items:[ {n:'Engine Checkup',c:'Mechanical',p:800,s:'In Progress'},
+                {n:'Coolant Top-up',c:'Mechanical',p:450,s:'Done'} ],
+        addlWork:{name:'Clutch Plate Replacement', cost:'₹3,500'} },
+  j3: { plate:'MH 02 XY 9012', custName:'Arun Pillai', custPhone:'+91 76543 21098', custAvatar:'AP',
+        vehicle:'Hyundai i20 2022', colour:'Red', fuel:'Diesel', jcNo:'JC-2025-0040',
+        entryTime:'08:45 AM', delivery:'Tomorrow 10:00 AM', prevService:'5 Nov 2023 – Full Service',
+        mechanic:'Suresh M.', bay:'Bay 2', status:'In Progress', pillClass:'pill-active',
+        items:[ {n:'Full Service Package',c:'Mechanical',p:3500,s:'In Progress'},
+                {n:'Tyre Rotation',c:'Mechanical',p:800,s:'Pending'},
+                {n:'Battery Check',c:'Mechanical',p:200,s:'Done'} ],
+        addlWork:null },
+  j4: { plate:'DL 01 BC 3344', custName:'Meena S.', custPhone:'+91 65432 10987', custAvatar:'MS',
+        vehicle:'Tata Nexon 2020', colour:'Blue', fuel:'Diesel', jcNo:'JC-2025-0038',
+        entryTime:'10:05 AM', delivery:'Today 4:00 PM', prevService:'12 Dec 2023',
+        mechanic:'Unassigned', bay:'—', status:'In Queue', pillClass:'pill-pending',
+        items:[ {n:'Tyre Rotation',c:'Mechanical',p:800,s:'Pending'},
+                {n:'Battery Check & Replacement',c:'Mechanical',p:200,s:'Pending'} ],
+        addlWork:null },
+  j5: { plate:'TN 33 PQ 7788', custName:'Vikram Rajan', custPhone:'+91 54321 09876', custAvatar:'VR',
+        vehicle:'Maruti Baleno 2023', colour:'Grey', fuel:'Petrol', jcNo:'JC-2025-0037',
+        entryTime:'08:00 AM', delivery:'Today 12:00 PM', prevService:'30 Jun 2023',
+        mechanic:'Manoj T.', bay:'Bay 3', status:'Completed', pillClass:'pill-done',
+        items:[ {n:'AC Gas Recharge',c:'Mechanical',p:3200,s:'Done'},
+                {n:'Engine Oil Change',c:'Mechanical',p:1500,s:'Done'} ],
+        addlWork:null }
+};
+
+const WASH_JOBS = {
+  w1: { plate:'TN 09 AB 1234', custName:'Rajesh Kumar', custPhone:'+91 98765 43210', custAvatar:'RK',
+        vehicle:'Maruti Swift 2019', colour:'White', jcNo:'JC-2025-0042', delivery:'Today 5:00 PM',
+        waitTime:'22 min — OVERDUE', status:'Waiting', pillClass:'pill-pending',
+        mechDone:'10:45 AM · Ravi Kumar', bodyRequired:false,
+        items:[ {n:'Engine Oil Change',by:'Ravi Kumar',stage:'Mechanical',p:1500},
+                {n:'Brake Pad Replacement',by:'Ravi Kumar',stage:'Mechanical',p:2500},
+                {n:'Air Filter Cleaning',by:'Ravi Kumar',stage:'Mechanical',p:350} ] },
+  w2: { plate:'KA 01 MX 5678', custName:'Priya Sharma', custPhone:'+91 87654 32109', custAvatar:'PS',
+        vehicle:'Honda City 2021', colour:'Silver', jcNo:'JC-2025-0041', delivery:'Today 3:00 PM',
+        waitTime:'5 min', status:'In Wash', pillClass:'pill-wash',
+        mechDone:'10:10 AM · Suresh M.', bodyRequired:false,
+        items:[ {n:'Engine Checkup',by:'Suresh M.',stage:'Mechanical',p:800},
+                {n:'Coolant Top-up',by:'Suresh M.',stage:'Mechanical',p:450},
+                {n:'Clutch Plate Replacement',by:'Suresh M.',stage:'Mechanical',p:3500} ] },
+  w3: { plate:'MH 02 XY 9012', custName:'Arun Pillai', custPhone:'+91 76543 21098', custAvatar:'AP',
+        vehicle:'Hyundai i20 2022', colour:'Red', jcNo:'JC-2025-0040', delivery:'Tomorrow 10 AM',
+        waitTime:'3 min', status:'Waiting', pillClass:'pill-pending',
+        mechDone:'10:30 AM · Manoj T.', bodyRequired:true,
+        items:[ {n:'Full Service Package',by:'Manoj T.',stage:'Mechanical',p:3500},
+                {n:'Dent Removal — Hood',by:'Kumar',stage:'Body Shop',p:2500} ] },
+  w4: { plate:'DL 05 AA 2233', custName:'Vikram N.', custPhone:'+91 65432 10987', custAvatar:'VN',
+        vehicle:'Toyota Innova 2020', colour:'Grey', jcNo:'JC-2025-0039', delivery:'Tomorrow',
+        waitTime:'Done', status:'Washed', pillClass:'pill-done',
+        mechDone:'09:50 AM · Ravi Kumar', bodyRequired:true,
+        items:[ {n:'Heavy Dent Repair – Door',by:'Kumar',stage:'Body Shop',p:4500} ] }
+};
+
+const MGR_JOBS = {
+  m1: { plate:'TN 22 CK 9087', custName:'Mohan Raj', custPhone:'+91 91234 56789', custAvatar:'MR',
+        vehicle:'Maruti Suzuki Alto 2020', colour:'Silver', jcNo:'PENDING', delivery:'Today 5:00 PM',
+        status:'No Job Card', pillClass:'pill-delay', mechanic:'—', stage:'gate',
+        items:[], addlWork:null, delayAlert:false, mgrAlert:false },
+  m2: { plate:'TN 09 AB 1234', custName:'Rajesh Kumar', custPhone:'+91 98765 43210', custAvatar:'RK',
+        vehicle:'Maruti Swift 2019', colour:'White', jcNo:'JC-2025-0042', delivery:'Today 5:00 PM',
+        status:'Wash Queue ⚠', pillClass:'pill-pending', mechanic:'Ravi Kumar · Bay 1', stage:'wash',
+        items:[ {n:'Engine Oil Change',p:1500,s:'Done'}, {n:'Brake Pad Replacement',p:2500,s:'Done'}, {n:'Air Filter',p:350,s:'Done'} ],
+        addlWork:null, delayAlert:true, mgrAlert:false },
+  m3: { plate:'KA 01 MN 3344', custName:'Anita Nair', custPhone:'+91 87654 32109', custAvatar:'AN',
+        vehicle:'Hyundai Creta 2022', colour:'Blue', jcNo:'JC-2025-0041', delivery:'Today 3:00 PM',
+        status:'Mechanical', pillClass:'pill-active', mechanic:'Suresh M. · Bay 2', stage:'mech',
+        items:[ {n:'Brake Pad Replacement',p:2500,s:'In Progress'}, {n:'Tyre Rotation',p:800,s:'Pending'} ],
+        addlWork:{name:'Bearing Replacement', cost:'₹1,800'}, delayAlert:false, mgrAlert:true },
+  m4: { plate:'DL 05 AA 2233', custName:'Vikram N.', custPhone:'+91 76543 21098', custAvatar:'VN',
+        vehicle:'Toyota Innova 2020', colour:'Grey', jcNo:'JC-2025-0039', delivery:'Tomorrow',
+        status:'Body Shop', pillClass:'pill-body', mechanic:'Kumar · Shop B', stage:'body',
+        items:[ {n:'Heavy Dent Repair – Left Door',p:4500,s:'In Progress'} ],
+        addlWork:null, delayAlert:false, mgrAlert:false },
+  m5: { plate:'MH 12 AB 7654', custName:'Rahul M.', custPhone:'+91 65432 10987', custAvatar:'RM',
+        vehicle:'Maruti WagonR 2021', colour:'Red', jcNo:'JC-2025-0040', delivery:'Today 11 AM ✓',
+        status:'Completed', pillClass:'pill-done', mechanic:'Manoj T. · —', stage:'done',
+        items:[ {n:'Full Service Package',p:3500,s:'Done'}, {n:'Tyre Rotation',p:800,s:'Done'} ],
+        addlWork:null, delayAlert:false, mgrAlert:false }
+};
+
+// ── TAB NAVIGATION ──
+function showTab(id) {
+  document.querySelectorAll('.screen-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.remove('show'); }, 2800);
+}
+
+// ── MODALS ──
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('show'); });
+});
+
+// ── GATE ──
+function selectEntryType(type, btn) {
+  document.querySelectorAll('#screen-gate .mobile-body .btn').forEach(b => b.className = b.className.replace('btn-primary','btn-ghost'));
+  btn.className = btn.className.replace('btn-ghost','btn-primary');
+}
+function submitGateEntry() {
+  const plate = document.getElementById('gate-input-plate').value.trim() || 'TN 09 AB 1234';
+  document.getElementById('gate-plate').textContent = plate;
+  openModal('modal-gate-success');
+}
+
+// ── JOB CARD WIZARD ──
+let jcStep = 3;
+function jcNextStep() {
+  if (jcStep === 3) {
+    document.getElementById('jc-step-3').style.display = 'none';
+    document.getElementById('jc-step-4').style.display = 'block';
+    document.getElementById('step3').className = 'step-circle done'; document.getElementById('step3').textContent = '✓';
+    document.getElementById('step3-line').classList.add('done');
+    document.getElementById('step4').className = 'step-circle active'; jcStep = 4;
+  } else if (jcStep === 4) {
+    document.getElementById('jc-step-4').style.display = 'none';
+    document.getElementById('jc-step-5').style.display = 'block';
+    document.getElementById('step4').className = 'step-circle done'; document.getElementById('step4').textContent = '✓';
+    document.getElementById('step4-line').classList.add('done');
+    document.getElementById('step5').className = 'step-circle done'; document.getElementById('step5').textContent = '✓';
+    document.getElementById('step5-line').classList.add('done');
+    document.getElementById('step6').className = 'step-circle active'; jcStep = 5;
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function jcPrevStep() {
+  if (jcStep === 4) {
+    document.getElementById('jc-step-4').style.display='none'; document.getElementById('jc-step-3').style.display='block';
+    document.getElementById('step3').className='step-circle active'; document.getElementById('step3').textContent='3';
+    document.getElementById('step3-line').classList.remove('done'); document.getElementById('step4').className='step-circle'; jcStep=3;
+  } else if (jcStep === 5) {
+    document.getElementById('jc-step-5').style.display='none'; document.getElementById('jc-step-4').style.display='block';
+    document.getElementById('step4').className='step-circle active'; document.getElementById('step4').textContent='4';
+    document.getElementById('step4-line').classList.remove('done');
+    document.getElementById('step5').className='step-circle'; document.getElementById('step5').textContent='5';
+    document.getElementById('step5-line').classList.remove('done');
+    document.getElementById('step6').className='step-circle'; jcStep=4;
+  }
+}
+function submitJobCard() {
+  document.getElementById('step6').className='step-circle done'; document.getElementById('step6').textContent='✓';
+  showToast('🚀 Job Card submitted! Vehicle moved to Mechanical Queue.','success');
+  setTimeout(()=>{ showTab('mech'); },1200);
+}
+function removeServiceRow(btn) { btn.closest('tr').remove(); recalcTotal(); showToast('✕ Service item removed',''); }
+function addServiceItem() {
+  const sel = document.getElementById('add-service-select'); const val = sel.value; if(!val) return;
+  const parts = val.split('|'); const name=parts[0]; const price=parseInt(parts[1]);
+  const tbody = document.getElementById('jc-service-table'); const rows = tbody.querySelectorAll('tr').length+1;
+  const tr = document.createElement('tr');
+  tr.innerHTML=`<td class="mono">0${rows}</td><td>${name}</td><td><span class="pill pill-active">Mechanical</span></td><td class="mono">₹${price.toLocaleString()}</td><td><input class="wf-input" style="width:50px;padding:4px 6px;text-align:center" value="1" onchange="recalcTotal()"></td><td class="mono" style="color:var(--success)">₹${price.toLocaleString()}</td><td><button class="btn btn-danger btn-xs" onclick="removeServiceRow(this)">✕</button></td>`;
+  tbody.appendChild(tr); sel.value=''; recalcTotal(); showToast(`✅ ${name} added`,'success');
+}
+function recalcTotal() {
+  let total=0;
+  document.querySelectorAll('#jc-service-table tr').forEach(row => {
+    const p=parseInt((row.cells[3]?.textContent||'').replace(/[₹,]/g,''))||0;
+    const q=parseInt(row.querySelector('input')?.value)||1;
+    total+=p*q;
+  });
+  document.getElementById('jc-total').textContent='₹'+total.toLocaleString();
+}
+function updateTotal(){recalcTotal();}
+
+// ── ASSIGN MODAL ──
+function openAssign(plate) {
+  document.getElementById('modal-assign-vehicle').textContent='Vehicle: '+plate;
+  openModal('modal-assign');
+}
+function confirmAssign() {
+  const mech=document.getElementById('assign-mech-select').value.split('—')[0].trim();
+  closeModal('modal-assign');
+  // update mech detail view if open
+  const el=document.getElementById('mech-assigned'); if(el) el.textContent=mech;
+  const bay=document.getElementById('mech-bay'); if(bay) bay.textContent='Bay 1';
+  showToast('✅ Assigned to '+mech+' · Job card printing…','success');
+}
+
+// ── NEXT STEP ROUTING ──
+function nextStep(dest) {
+  closeModal('modal-next-step');
+  if(dest==='bodyshop'){ showToast('🔨 Vehicle moved to Body Shop Queue',''); setTimeout(()=>showTab('body'),800); }
+  else { showToast('💧 Vehicle moved to Water Wash Queue','success'); setTimeout(()=>showTab('wash'),800); }
+}
+
+// ── BODY SHOP ──
+function sendBodyWAApproval() {
+  const item=document.getElementById('body-work-item').value||'Bumper Replacement';
+  const cost=document.getElementById('body-cost').value||'4,500';
+  showToast(`📱 WhatsApp sent: "${item} — ₹${cost}"`, '');
+}
+
+// ── LEGACY WASH (from list view) ──
+function startWash(plate,btn){ btn.textContent='⏳ Washing…'; btn.className='btn btn-warn btn-sm'; btn.disabled=true; showToast(`🚿 Wash started for ${plate}`,''); }
+function completeWash(plate){ document.getElementById('wash-plate').textContent=plate; openModal('modal-wash-complete'); }
+
+// ──────────────────────────────────────────
+// MECH DETAIL PAGE
+// ──────────────────────────────────────────
+function openMechDetail(id) {
+  const j = JOBS[id]; if(!j) return;
+  document.getElementById('mech-list-view').style.display='none';
+  document.getElementById('mech-detail-view').style.display='block';
+  document.getElementById('mech-detail-title').textContent = j.plate+' — '+j.custName;
+  document.getElementById('mech-detail-sub').textContent = 'Job Card: '+j.jcNo+' · '+j.vehicle+' · '+j.colour+' · '+j.fuel;
+  document.getElementById('mech-detail-status').textContent = j.status;
+  document.getElementById('mech-detail-status').className = 'pill '+j.pillClass;
+  document.getElementById('mech-cust-avatar').textContent = j.custAvatar;
+  document.getElementById('mech-cust-name').textContent = j.custName;
+  document.getElementById('mech-cust-phone').textContent = j.custPhone;
+  document.getElementById('mech-jc-no').textContent = j.jcNo;
+  document.getElementById('mech-entry-time').textContent = j.entryTime;
+  document.getElementById('mech-delivery').textContent = j.delivery;
+  document.getElementById('mech-prev').textContent = j.prevService;
+  document.getElementById('mech-plate-big').textContent = j.plate;
+  document.getElementById('mech-vehicle').textContent = j.vehicle;
+  document.getElementById('mech-colour').textContent = j.colour;
+  document.getElementById('mech-fuel').textContent = j.fuel;
+  document.getElementById('mech-assigned').textContent = j.mechanic;
+  document.getElementById('mech-bay').textContent = j.bay;
+  // update WA phone
+  document.getElementById('mech-wa-phone').textContent = j.custPhone;
+  // items
+  let html=''; let total=0;
+  j.items.forEach((it,i)=>{
+    const pill=it.s==='Done'?'pill-done':it.s==='In Progress'?'pill-active':'pill-pending';
+    html+=`<tr><td class="mono">0${i+1}</td><td>${it.n}</td><td><span class="pill pill-active" style="font-size:9px">${it.c}</span></td><td class="mono">₹${it.p.toLocaleString()}</td><td class="mono">×1</td><td><span class="pill ${pill}">${it.s}</span></td></tr>`;
+    total+=it.p;
+  });
+  document.getElementById('mech-items-body').innerHTML=html;
+  document.getElementById('mech-confirmed-total').textContent='₹'+total.toLocaleString();
+  // additional work
+  if(j.addlWork){
+    document.getElementById('mech-addl-pending').style.display='block';
+    document.getElementById('mech-addl-item-name').textContent=j.addlWork.name;
+    document.getElementById('mech-addl-item-cost').textContent=j.addlWork.cost;
+  } else { document.getElementById('mech-addl-pending').style.display='none'; }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeMechDetail() {
+  document.getElementById('mech-list-view').style.display='block';
+  document.getElementById('mech-detail-view').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function markAdditionalApproved() {
+  document.getElementById('mech-addl-item-status').textContent='✅ Approved';
+  document.getElementById('mech-addl-item-status').className='pill pill-done';
+  showToast('✅ Additional work approved — added to job card','success');
+}
+function markAdditionalDeclined() {
+  document.getElementById('mech-addl-item-status').textContent='❌ Declined';
+  document.getElementById('mech-addl-item-status').className='pill pill-delay';
+  showToast('❌ Declined — item noted on job card','danger');
+}
+function sendMechWA(type) {
+  const item=document.getElementById('addl-work-name').value||'Additional Work';
+  const cost=document.getElementById('addl-work-cost').value||'TBD';
+  document.getElementById('mech-wa-item').textContent=item;
+  document.getElementById('mech-wa-cost').textContent='₹'+cost;
+  document.getElementById('mech-wa-preview').style.display='block';
+  showToast(type==='voice'?'🎙 Voice note preview ready':'💬 Text message preview ready','');
+}
+function confirmSendMechWA() {
+  document.getElementById('mech-wa-preview').style.display='none';
+  document.getElementById('mech-addl-pending').style.display='block';
+  document.getElementById('mech-addl-item-name').textContent=document.getElementById('addl-work-name').value||'Additional Work';
+  document.getElementById('mech-addl-item-cost').textContent='₹'+(document.getElementById('addl-work-cost').value||'0');
+  document.getElementById('mech-addl-item-status').textContent='Awaiting Approval';
+  document.getElementById('mech-addl-item-status').className='pill pill-pending';
+  showToast('📱 WhatsApp sent to customer — awaiting approval','success');
+}
+
+// ──────────────────────────────────────────
+// WASH DETAIL PAGE
+// ──────────────────────────────────────────
+function openWashDetail(id) {
+  const j = WASH_JOBS[id]; if(!j) return;
+  document.getElementById('wash-list-view').style.display='none';
+  document.getElementById('wash-detail-view').style.display='block';
+  document.getElementById('wash-detail-title').textContent=j.plate+' — '+j.custName;
+  document.getElementById('wash-detail-sub').textContent='Job Card: '+j.jcNo+' · '+j.vehicle;
+  document.getElementById('wash-detail-status').textContent=j.status;
+  document.getElementById('wash-detail-status').className='pill '+j.pillClass;
+  document.getElementById('wash-cust-avatar').textContent=j.custAvatar;
+  document.getElementById('wash-cust-name').textContent=j.custName;
+  document.getElementById('wash-cust-phone').textContent=j.custPhone;
+  document.getElementById('wash-jc-no').textContent=j.jcNo;
+  document.getElementById('wash-delivery').textContent=j.delivery;
+  document.getElementById('wash-plate-big').textContent=j.plate;
+  document.getElementById('wash-vehicle').textContent=j.vehicle;
+  document.getElementById('wash-colour').textContent=j.colour;
+  // items
+  let html=''; let total=0;
+  j.items.forEach((it,i)=>{
+    html+=`<tr><td>${it.n}</td><td style="font-size:11px">${it.by}</td><td><span class="pill ${it.stage==='Body Shop'?'pill-body':'pill-active'}" style="font-size:9px">${it.stage}</span></td><td><span class="pill pill-done">✅ Done</span></td></tr>`;
+    total+=it.p;
+  });
+  document.getElementById('wash-items-body').innerHTML=html;
+  document.getElementById('wash-bill-total').textContent='₹'+total.toLocaleString();
+  // timeline
+  document.getElementById('wash-tl-mech').textContent=j.mechDone;
+  if(j.bodyRequired){
+    document.getElementById('wash-tl-body-dot').className='tl-dot done';
+    document.getElementById('wash-tl-body-title').textContent='Body Shop Done';
+    document.getElementById('wash-tl-body-sub').textContent='Completed';
+  }
+  // action state
+  if(j.status==='Waiting'||j.status==='In Wash') {
+    document.getElementById('wash-action-start').style.display='block';
+    document.getElementById('wash-action-complete').style.display='none';
+    document.getElementById('wash-action-title').textContent = j.status==='In Wash'?'In Progress — Mark Complete':'Ready to Start Wash';
+    document.getElementById('wash-action-sub').textContent = j.status==='In Wash'?'Tap to mark wash complete':'Vehicle waiting: '+j.waitTime;
+    document.getElementById('wash-start-btn').textContent = j.status==='In Wash'?'⏳ Already Washing — Mark Complete →':'🚿 Start Water Wash';
+    if(j.status==='In Wash') document.getElementById('wash-start-btn').onclick=doCompleteWash;
+  } else {
+    document.getElementById('wash-action-start').style.display='none';
+    document.getElementById('wash-action-complete').style.display='block';
+    document.getElementById('wash-started-time').textContent='Already completed';
+  }
+  document.getElementById('wash-tl-sub').textContent=j.status==='Washed'?'✅ Wash completed':('Waiting — '+j.waitTime);
+  document.getElementById('wash-tl-dot').className='tl-dot '+(j.status==='Washed'?'done':'active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeWashDetail() {
+  document.getElementById('wash-list-view').style.display='block';
+  document.getElementById('wash-detail-view').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function doStartWash() {
+  const now=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('wash-action-start').style.display='none';
+  document.getElementById('wash-action-complete').style.display='block';
+  document.getElementById('wash-started-time').textContent=now;
+  document.getElementById('wash-detail-status').textContent='In Wash';
+  document.getElementById('wash-detail-status').className='pill pill-wash';
+  document.getElementById('wash-tl-sub').textContent='Wash started at '+now;
+  showToast('🚿 Wash started at '+now,'success');
+}
+function doCompleteWash() {
+  document.getElementById('wash-detail-status').textContent='✅ Washed';
+  document.getElementById('wash-detail-status').className='pill pill-done';
+  document.getElementById('wash-tl-dot').className='tl-dot done';
+  document.getElementById('wash-tl-sub').textContent='✅ Wash completed';
+  openModal('modal-wash-complete');
+}
+
+// ──────────────────────────────────────────
+// MANAGER DETAIL PAGE
+// ──────────────────────────────────────────
+function openMgrDetail(id) {
+  const j = MGR_JOBS[id]; if(!j) return;
+  document.getElementById('mgr-list-view').style.display='none';
+  document.getElementById('mgr-detail-view').style.display='block';
+  document.getElementById('mgr-detail-title').textContent=j.plate+' — '+j.custName;
+  document.getElementById('mgr-detail-sub').textContent='Job Card: '+j.jcNo+' · '+j.vehicle;
+  document.getElementById('mgr-detail-status').textContent=j.status;
+  document.getElementById('mgr-detail-status').className='pill '+j.pillClass;
+  document.getElementById('mgr-cust-avatar').textContent=j.custAvatar;
+  document.getElementById('mgr-cust-name').textContent=j.custName;
+  document.getElementById('mgr-cust-phone').textContent=j.custPhone;
+  document.getElementById('mgr-jc-no').textContent=j.jcNo;
+  document.getElementById('mgr-delivery').textContent=j.delivery;
+  document.getElementById('mgr-plate-big').textContent=j.plate;
+  document.getElementById('mgr-vehicle').textContent=j.vehicle;
+  // items
+  let html=''; let total=0;
+  if(j.items.length===0){
+    html='<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:20px">No job card created yet</td></tr>';
+  } else {
+    j.items.forEach((it,i)=>{
+      const pill=it.s==='Done'?'pill-done':it.s==='In Progress'?'pill-active':'pill-pending';
+      html+=`<tr><td class="mono">0${i+1}</td><td>${it.n}</td><td class="mono">₹${it.p.toLocaleString()}</td><td class="mono">×1</td><td><span class="pill ${pill}">${it.s}</span></td></tr>`;
+      total+=it.p;
+    });
+  }
+  document.getElementById('mgr-items-body').innerHTML=html;
+  document.getElementById('mgr-total').textContent=total?'₹'+total.toLocaleString():'—';
+  // alerts
+  document.getElementById('mgr-no-alerts').style.display=(j.addlWork||j.mgrAlert||j.delayAlert)?'none':'block';
+  document.getElementById('mgr-addl-alert').style.display=j.mgrAlert?'block':'none';
+  document.getElementById('mgr-delay-alert').style.display=j.delayAlert?'block':'none';
+  if(j.mgrAlert&&j.addlWork){
+    document.getElementById('mgr-addl-name').textContent=j.addlWork.name;
+    document.getElementById('mgr-addl-cost').textContent=j.addlWork.cost;
+  }
+  // timeline
+  const stageMap={gate:'pending',mech:'active',body:'active',wash:'active',done:'done'};
+  document.getElementById('mgr-tl-mech-dot').className='tl-dot '+(j.stage==='mech'?'active':j.stage==='body'||j.stage==='wash'||j.stage==='done'?'done':'pending');
+  document.getElementById('mgr-tl-wash-dot').className='tl-dot '+(j.stage==='wash'?'active':j.stage==='done'?'done':'pending');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeMgrDetail() {
+  document.getElementById('mgr-list-view').style.display='block';
+  document.getElementById('mgr-detail-view').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── ESC ──
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal-overlay.show').forEach(m=>m.classList.remove('show')); });
+</script>
+</body>
+</html>
